@@ -1,0 +1,100 @@
+
+ **** What HM actually screening for
+ Ownership: did you build and run it, or just ticket-close?
+ Depth under pressure: can you go 4 levels deep on your own work?
+ Judgment: do you know why you chose X, and what you gave up?
+ Production maturity: failures, debugging, on-call, metrics.
+ Communication and attitude: concise, honest, coachable.
+
+ 1. Project deep-dive (30-40% of the round)
+ HM pick one project on your resume and drill it. This is where most candidates get filtered.
+
+ "Draw the architecture. What was your part specifically?"
+ "Why microservices? What was the team size and traffic? Was it worth it?"
+ "What was the hardest production incident? Root cause, detection, fix, prevention?"
+ "What would you redesign if you did it again?"
+ "What were the numbers: TPS, latency p99, DB size?" (Vague answers here are a red flag.)
+
+ Red flags: buzzwords with no numbers, "we" for everything, can't explain trade-offs.
+
+ 2. Core Java and Spring (quick filter, not trivia)
+ HashMap internals, ConcurrentHashMap vs synchronized, what breaks under concurrency
+ @Transactional pitfalls: self-invocation, rollback rules, propagation, isolation levels
+ Thread pools: how you size them, what happens when the queue fills
+ GC basics: what you'd check when you see latency spikes or OOM
+ Spring: bean lifecycle, how auto-configuration works, N+1 problem in JPA
+
+ HM looking for "I've been bitten by this" answers, not textbook ones.
+
+ 3. System design (mid-level scope)
+
+ Typical prompts for SDE II:
+
+ Design a rate limiter / URL shortener / notification service
+ Design a payment or order flow with retries and failure handling
+ Design a booking system that prevents double booking
+
+ I'll push on:
+
+ Idempotency, duplicate requests, retries with backoff
+ Consistency: Saga vs 2PC, outbox pattern, eventual consistency
+ Caching: invalidation, stampede, what you cache and why
+ DB: indexing, sharding, read replicas, schema choices
+ Failure: "Service B is down for 10 minutes. What happens?"
+ 4. Database and data
+ Explain an index you added and the query plan before/after
+ Isolation levels and a real anomaly you've seen
+ SQL: window functions, joins, finding duplicates, top-N per group
+ When would you choose NoSQL, and when would you regret it?
+ 5. Production and reliability
+ How do you debug a slow API in production? Walk me through it.
+ What do you monitor? Which alerts actually matter?
+ Circuit breakers, timeouts, bulkheads: what values did you set and why?
+ Deployment: rollback strategy, canary, feature flags
+ Logging and tracing in microservices
+ 6. Behavioral and managerial
+ "Tell me about a disagreement with a senior or lead. What happened?"
+ "A time you made a mistake that hit production"
+ "How do you review code? What do you reject in a PR?"
+ "Something you did beyond your ticket that had impact"
+ "Why are you leaving, and what do you want next?"
+ 7. AI-era questions (increasingly common now)
+ "How do you use AI tools in your daily work? Where do they fail?"
+ "If AI wrote this code, how do you verify it's correct and safe?"
+ For AI startups: basics of calling LLM APIs, retries/rate limits, cost control, caching, evaluating outputs
+
+ Hiring managers now filter hard on people who use AI productively but still understand the code they ship.
+
+ How it varies by company type
+ Type	Emphasis
+ Service-based	Core Java, Spring, SQL, communication, client-facing maturity
+ Product mid-level	System design, ownership, DB depth, production incidents
+ Startup	Breadth, speed, "can you ship alone?", pragmatism over perfection
+ AI company	Backend fundamentals plus LLM integration, latency/cost trade-offs
+ What separates "hire" from "reject"
+
+ Hire signals:
+
+ Gives specific numbers and real incidents
+ States trade-offs unprompted ("we chose X, it cost us Y")
+ Says "I don't know, but here's how I'd find out"
+ Can zoom from architecture down to a line of code
+
+ Reject signals:
+
+ Inflated claims that collapse at the second follow-up
+ Only knows the happy path
+ Blames others for every failure
+ Can't explain their own resume
+ How to prepare, given your profile
+
+ You've worked on payments with Saga, idempotency, Resilience4j and a Strangler Fig migration.
+ That's a strong story,
+ but expect interviewers to go deep on it. For each of those, prepare:
+
+ The problem it solved, with a real failure scenario
+ The alternatives you rejected and why
+ Concrete numbers (load, latency, error rates) you can defend honestly
+ One thing that went wrong and what you learned
+
+ Don't claim anything you can't defend at depth. A modest claim you can explain beats a big one that unravels.
