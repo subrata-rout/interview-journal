@@ -22,4 +22,4 @@
 4. Hibernate and composite key mapping
 5. Unit testing and commonly used Spring Boot testing annotations
 6. SOLID principles with examples
-7.Scenario-based design: Add a new UPI payment method without modifying existing payment logic
+7. Scenario-based design: Add a new UPI payment method without modifying existing payment logic
