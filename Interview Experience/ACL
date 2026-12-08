@@ -1,0 +1,24 @@
+**** Round 1 – Technical Interview
+
+1. HashMap internals and default capacity
+2. map() vs flatMap()
+3. Optional class and its methods
+4. Can this be used in a static context?
+5. Java Streams: Calculate average and total employee salary; filter by department
+6. Design patterns and Singleton implementation
+7. Circular dependencies in Spring
+8. Handling multiple beans of the same type
+9. Data consistency across microservices
+10.Primary key vs composite key
+11.Clustered vs non-clustered indexes
+
+
+**** Round 2 – Technical + Coding
+
+1. Find the second-smallest number without built-in methods
+2. Check whether two strings are isomorphic
+3. Spring Boot transaction management and layered architecture
+4. Hibernate and composite key mapping
+5. Unit testing and commonly used Spring Boot testing annotations
+6. SOLID principles with examples
+7.Scenario-based design: Add a new UPI payment method without modifying existing payment logic
