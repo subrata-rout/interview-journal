@@ -1,6 +1,7 @@
 **** Round 1 – Technical Interview
 
 1. HashMap internals and default capacity
+
 2. map() vs flatMap()
 3. Optional class and its methods
 4. Can this be used in a static context?

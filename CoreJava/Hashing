@@ -51,9 +51,60 @@
    the entire map. This allows multiple threads to update different buckets concurrently.
 
 9. Why doesn't ConcurrentHashMap allow null keys or values?
+   ConcurrentHashMap doesn't allow null keys or values because it is designed for concurrent access by multiple threads.
 
+   If null values were allowed, it would become difficult to distinguish whether a key is actually mapped to null or
+   whether the key is not present in the map.
 
+   For example, when one thread calls get(key) and receives null, it cannot reliably determine whether the key is
+   absent or its value is null.
 
+   This ambiguity becomes particularly problematic in concurrent environments because another thread might modify
+   the map simultaneously.
+
+   Therefore, ConcurrentHashMap prohibits null keys and values to provide unambiguous retrieval results.
+   If ConcurrentHashMap doesn't allow null, how do you represent the absence of a value?
+
+   "We can use containsKey() to check whether a key exists, or use Optional at the application level when we need to
+   represent an optional result."
+
+   One important distinction: ConcurrentHashMap's get() is thread-safe, but it does not lock the entire map while
+   retrieving a value. Its operations are designed to support concurrent access efficiently.
+10. What is the default capacity of HashMap?
+    The default initial capacity of HashMap is 16.
+
+11. What happens during resizing?
+    When HashMap exceeds its threshold:
+    1. It creates a new array with double the previous capacity.
+    2. Existing entries are redistributed into the new array.
+    3. Their bucket positions are recalculated based on the new capacity.
+
+12. Suppose you create a HashMap with default capacity 16 and insert 100 entries.
+
+    1. How many times will resizing happen?8 times o am not sure this math
+    2. What will be the final capacity?75
+    3. At what number of entries will the first resize happen? 12
+
+    Step 1. Understand the threshold
+    Default HashMap settings:
+    - Initial capacity = 16
+    - Load factor = 0.75
+    Formula:
+    Threshold = Capacity \times LoadFactor
+    16 \times 0.75 = 12
+
+    So the first resize happens when inserting the 13th entry, because HashMap resizes when size > threshold.
+    Your answer of 12 is the threshold, not the insertion number that triggers resizing.
+
+    Step 2. Calculate each resize
+    Every time HashMap resizes, its capacity doubles.
+    Resize	Capacity	Threshold
+    Initial	   16	      12
+    1st        32	      24
+    2nd 	   64	      48
+    3rd	      128	      96
+
+    Now we insert 100 entries.
 
 
 
