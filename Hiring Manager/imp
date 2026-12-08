@@ -2,6 +2,72 @@
 Fill these in before the interview
 1.  Team size and your exact role on Loom Payments
 2.  Peak TPS, daily transaction volume, p99 latency of the payment API
+    The interviewer wants to understand three things:
+    Metric---->	    What it tells us
+    Peak TPS--->	How many transactions your system handles per second at its busiest
+    Daily transaction volume------->	How many transactions the system processes in a day
+    p99 latency----->	How long 99% of API requests take to complete
+
+    Let's understand each.
+    Peak TPS (Transactions Per Second)
+    Suppose your e-commerce application has a normal traffic pattern.
+    - Morning: 10 payment requests/second.
+    - Afternoon: 20 payment requests/second.
+    - Evening sale: 100 payment requests/second.
+    Your peak TPS is 100, assuming we're measuring payment transactions received per second.
+
+    It doesn't mean the system handles 100 transactions every second throughout the day. It means that's the highest
+    observed rate during the measurement period.
+
+    How do you calculate it?
+
+    If 6,000 payment requests arrive in one minute:
+
+    TPS = 6000/60 = 100
+
+
+    3. Daily transaction volume
+    This is simply the total number of transactions processed in a day.
+
+    For example:
+    - Total payment attempts received: 50,000.
+    - Successful payments: 46,000.
+    - Failed payments: 3,000.
+    - Pending payments: 1,000.
+    Daily transaction volume = 50,000 payment attempts.
+
+    Be careful: transaction attempts and successful transactions are different metrics. Clarify which one you're reporting.
+    4. p99 latency
+    This is particularly important for backend interviews.
+
+    Suppose your payment API receives 10,000 requests.
+
+    After measuring their response times, you find:
+    - 50% complete within 100 ms.
+    - 95% complete within 300 ms.
+    - 99% complete within 500 ms.
+    - The remaining 1% take longer than 500 ms.
+    Your p99 latency is 500 ms.
+
+    In simple words: 99% of requests complete within 500 ms, while the slowest 1% take longer.
+
+    Why do we care about p99 instead of average latency?
+
+    Because averages can hide slow requests.
+
+    For example, an average latency of 100 ms might look good, but some users could be experiencing delays of 2–3 seconds.
+
+    We were working on a small-to-medium-sized e-commerce payment platform, so our traffic was moderate compared to
+    large-scale marketplaces.
+
+    We monitored metrics such as peak transactions per second, daily payment attempts, success and failure rates,
+    and API response latency.
+
+    Peak TPS represented the maximum payment request rate during busy periods, daily transaction volume represented
+    the total payment attempts processed in a day, and p99 latency helped us understand the response time experienced
+    by the slowest 1% of requests.
+
+    We used these metrics to identify performance bottlenecks, monitor database query performance and ensure that payment APIs remained responsive under peak traffic.
 3.  Number of services after the migration, and which ones you owned
 4.  Payment gateways integrated, and how many
 5.  Database and cache used per service
