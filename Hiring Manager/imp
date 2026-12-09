@@ -67,8 +67,19 @@ Fill these in before the interview
     the total payment attempts processed in a day, and p99 latency helped us understand the response time experienced
     by the slowest 1% of requests.
 
-    We used these metrics to identify performance bottlenecks, monitor database query performance and ensure that payment APIs remained responsive under peak traffic.
+    We used these metrics to identify performance bottlenecks, monitor database query performance and ensure that
+    payment APIs remained responsive under peak traffic.
 3.  Number of services after the migration, and which ones you owned
+    After migration, our application consisted of approximately 15–18 microservices.
+
+    I primarily owned the Payment Service. My responsibilities included developing REST APIs, implementing payment
+    business logic, handling MySQL database interactions, integrating with the external payment gateway, and managing
+    payment failures and exception scenarios.
+
+    I also worked on service integration, ensuring proper payment status updates and communication with dependent
+    services like Order and Notification.
+
+    The overall architecture and migration were collaborative efforts led by our architect and backend team.
 4.  Payment gateways integrated, and how many
 5.  Database and cache used per service
 6.  One real production incident with root cause, fix and prevention
