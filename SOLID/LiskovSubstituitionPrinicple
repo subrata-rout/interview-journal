@@ -1,2 +1,64 @@
 
 *********** Liskov Substitution Principle *************
+
+Definition: Objects of a parent class should be replaceable with objects of its child classes without breaking the
+expected behaviour of the application.
+
+In simple words, a child class should correctly fulfil the contract defined by its parent class.
+
+Real-world example: Payment Gateway
+
+Suppose we have a parent interface:
+interface PaymentGateway {
+    void processPayment();
+}
+
+
+Two implementations:
+class StripeGateway implements PaymentGateway {
+
+    public void processPayment() {
+        System.out.println("Stripe payment processed");
+    }
+}
+
+class PayPalGateway implements PaymentGateway {
+
+    public void processPayment() {
+        System.out.println("PayPal payment processed");
+    }
+}
+
+
+Now, our service:
+class PaymentService {
+
+    public void pay(PaymentGateway gateway) {
+        gateway.processPayment();
+    }
+}
+
+
+We can pass either implementation:
+PaymentService service = new PaymentService();
+
+service.pay(new StripeGateway());
+service.pay(new PayPalGateway());
+
+
+Both implementations work without changing the expected behaviour of PaymentService.
+
+LSP violation example:
+
+Imagine a payment gateway implementation that throws UnsupportedOperationException whenever processPayment() is called,
+even though it claims to implement the payment gateway contract.
+
+That implementation cannot safely substitute the expected gateway.
+
+Why?
+
+Child implementations must honour the parent's expected behaviour and contract.
+
+Interview answer: LSP states that child classes should be substitutable for their parent classes without affecting
+application behaviour. For example, in our payment application, Stripe and PayPal implementations can be passed to the
+same PaymentService because both fulfil the PaymentGateway contract.
