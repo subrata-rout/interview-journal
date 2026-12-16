@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/AllPdf/AllPdf.iml" filepath="$PROJECT_DIR$/AllPdf/AllPdf.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/interview-journal.iml" filepath="$PROJECT_DIR$/.idea/interview-journal.iml" />
     </modules>
   </component>
