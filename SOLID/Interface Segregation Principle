@@ -1,2 +1,72 @@
 
 ********* Interface Segregation Principle*********
+
+Definition: A class should not be forced to implement methods that it does not need.
+
+Instead of creating one large interface, we should create smaller, specific interfaces.
+
+Real-world example: Payment Operations
+
+Imagine we create one interface for all payment operations:
+
+Bad design:
+interface PaymentOperations {
+    void pay();
+    void refund();
+    void generateInvoice();
+    void sendNotification();
+}
+
+
+Now, imagine a payment gateway that supports payment processing but does not support refunds.
+
+It is still forced to implement the refund method.
+
+Better design:
+
+Separate the interfaces based on responsibilities.
+interface PaymentProcessor {
+    void pay();
+}
+
+interface RefundProcessor {
+    void refund();
+}
+
+interface InvoiceGenerator {
+    void generateInvoice();
+}
+
+interface NotificationService {
+    void sendNotification();
+}
+
+
+Now implementations only implement the interfaces they actually support.
+class StripeGateway implements PaymentProcessor, RefundProcessor {
+
+    public void pay() {
+        System.out.println("Payment processed");
+    }
+
+    public void refund() {
+        System.out.println("Refund processed");
+    }
+}
+
+class BasicPaymentGateway implements PaymentProcessor {
+
+    public void pay() {
+        System.out.println("Payment processed");
+    }
+}
+
+
+Why?
+
+We avoid unnecessary methods and keep interfaces focused.
+
+Interview answer: ISP states that clients should not be forced to depend on methods they don't use.
+For example, instead of having one large payment interface containing payment, refund, invoice,
+and notification methods, I would create smaller interfaces so each implementation only implements the functionality
+it supports.
