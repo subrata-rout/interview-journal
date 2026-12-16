@@ -1,2 +1,88 @@
 
- *********8 Dependency Inversion Principle*********
+ ********* Dependency Inversion Principle*********
+ Definition: High-level modules should not depend on low-level modules. Both should depend on abstractions.
+
+ In simple words, classes should depend on interfaces or abstractions rather than concrete implementations.
+
+ Real-world example: Payment Gateway
+
+ Suppose our PaymentService directly creates a Stripe object.
+
+ Bad design:
+ class PaymentService {
+
+     private StripeGateway stripeGateway =
+             new StripeGateway();
+
+     public void pay() {
+         stripeGateway.processPayment();
+     }
+ }
+
+
+ Problem: PaymentService is tightly coupled to Stripe.
+
+ If we want to switch to PayPal, we need to modify PaymentService.
+
+ Better design:
+ interface PaymentGateway {
+     void processPayment();
+ }
+
+
+ class StripeGateway implements PaymentGateway {
+
+     public void processPayment() {
+         System.out.println("Stripe payment");
+     }
+ }
+
+
+ class PayPalGateway implements PaymentGateway {
+
+     public void processPayment() {
+         System.out.println("PayPal payment");
+     }
+ }
+
+
+ class PaymentService {
+
+     private final PaymentGateway paymentGateway;
+
+     public PaymentService(PaymentGateway paymentGateway) {
+         this.paymentGateway = paymentGateway;
+     }
+
+     public void pay() {
+         paymentGateway.processPayment();
+     }
+ }
+
+
+ Now, PaymentService depends on the PaymentGateway abstraction rather than a specific payment provider.
+
+ Why?
+
+ This reduces tight coupling and makes the application easier to test and extend.
+
+ Spring Boot connection:
+
+ Spring Boot uses dependency injection to implement this pattern.
+ @Service
+ class PaymentService {
+
+     private final PaymentGateway paymentGateway;
+
+     public PaymentService(PaymentGateway paymentGateway) {
+         this.paymentGateway = paymentGateway;
+     }
+ }
+
+
+ Spring injects the appropriate implementation based on its configuration.
+
+ Interview answer: DIP states that high-level modules should depend on abstractions rather than concrete
+ implementations. For example, our PaymentService depends on the PaymentGateway interface instead of directly
+ depending on StripeGateway. We achieve this using constructor injection in Spring Boot, which reduces coupling
+ and improves testability.
