@@ -1,0 +1,7 @@
+ 1. What is the difference between SRP and ISP?
+ 2. What is the difference between OCP and DIP?
+ 3. How does Spring Boot support Dependency Inversion?
+ 4. Is Dependency Injection the same as Dependency Inversion?
+ 5. Can you give an example of an LSP violation?
+ 6. How do SOLID principles help in microservices architecture?
+ 7. Can applying SOLID principles unnecessarily make an application over-engineered?
