@@ -1,2 +1,64 @@
 
 ******** Single Responsibility Principe *********
+ Definition: A class should have only one reason to change.
+ In other words, a class should have only one responsibility.
+
+ Real-world example: Payment Service
+
+ Imagine we have a PaymentService class that:
+ - Processes payments.
+ - Saves payment details in the database.
+ - Sends payment confirmation emails.
+ - Generates payment invoices.
+ This class is doing too many things. If email functionality changes, we need to modify the same class.
+
+ Bad design:
+ class PaymentService {
+
+     public void processPayment() {
+         // Payment processing
+     }
+
+     public void savePayment() {
+         // Save payment to DB
+     }
+
+     public void sendEmail() {
+         // Send confirmation email
+     }
+
+     public void generateInvoice() {
+                     // Generate invoice
+        }
+     }
+
+    Better design:
+    class PaymentService {
+        public void processPayment() {
+            // Payment processing
+        }
+    }
+
+    class PaymentRepository {
+        public void savePayment() {
+            // Save payment to DB
+        }
+    }
+
+    class EmailService {
+        public void sendEmail() {
+            // Send confirmation email
+        }
+    }
+
+    class InvoiceService {
+        public void generateInvoice() {
+            // Generate invoice
+        }
+    }
+
+    Each class has one responsibility. Changes in email functionality won't affect payment processing.
+
+    Interview answer: SRP states that a class should have only one reason to change. For example, in our payment
+    application, I would separate payment processing, database operations, email notifications, and invoice generation
+    into different classes.
