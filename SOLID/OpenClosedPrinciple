@@ -1,1 +1,77 @@
 ********** Open / Closed Principle **********
+
+ Definition: Software entities should be open for extension but closed for modification.
+
+ This means we should be able to introduce new functionality without modifying existing, tested code.
+
+ Real-world example: Payment Gateway Integration
+
+ Suppose our ecommerce application initially supports Stripe.
+
+ Later, we want to integrate PayPal and PayTabs.
+
+ Bad design:
+ class PaymentService {
+
+     public void pay(String provider) {
+
+         if (provider.equals("STRIPE")) {
+             // Stripe payment
+         }
+         else if (provider.equals("PAYPAL")) {
+             // PayPal payment
+         }
+         else if (provider.equals("PAYTABS")) {
+             // PayTabs payment
+         }
+     }
+ }
+
+
+ Every time we add a new payment provider, we modify the existing class.
+
+ Better design:
+ interface PaymentGateway {
+     void processPayment();
+ }
+
+
+ Implementations:
+ class StripeGateway implements PaymentGateway {
+     public void processPayment() {
+         System.out.println("Processing Stripe payment");
+     }
+ }
+
+ class PayPalGateway implements PaymentGateway {
+     public void processPayment() {
+         System.out.println("Processing PayPal payment");
+     }
+ }
+
+ class PayTabsGateway implements PaymentGateway {
+     public void processPayment() {
+         System.out.println("Processing PayTabs payment");
+     }
+ }
+
+
+ Service:
+ class PaymentService {
+
+     public void pay(PaymentGateway gateway) {
+         gateway.processPayment();
+     }
+ }
+
+
+ Now, if we want to integrate another payment gateway, we simply create another implementation of PaymentGateway.
+
+ Why?
+
+ We extend functionality without changing the existing PaymentService implementation.
+
+ Interview answer: OCP states that classes should be open for extension but closed for modification.
+ For example, in our payment application, we use a common PaymentGateway interface with separate implementations
+ for Stripe, PayPal, and PayTabs. When we introduce a new gateway, we add a new implementation instead of modifying
+ the existing payment service.
