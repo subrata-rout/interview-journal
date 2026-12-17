@@ -1,0 +1,270 @@
+*** Redis Fundamentals
+
+1. What is Redis?
+
+Remote Dictionary Server is an in-memory key-value data store. It is used as a cache, database, message broker,
+and for real-time workloads.
+
+- Data lives in RAM, so reads and writes take microseconds to sub-millisecond.
+- Values are rich data structures, not just strings.
+- Optional persistence to disk.
+- Typical throughput is 100k+ ops/sec on a single node.
+
+2. Where it sits in a backend
+          ┌──────────┐
+ Client ─▶│ Service  │
+          │ (Spring) │
+          └────┬─────┘
+               │ 1. check cache
+               ▼
+          ┌──────────┐   hit → return (~1 ms)
+          │  Redis   │
+          └────┬─────┘
+               │ 2. miss
+               ▼
+          ┌──────────┐
+          │    DB    │  (~10-100 ms)
+          └────┬─────┘
+               │ 3. populate cache
+               └────────▶ Redis
+
+3. Why it's fast
+- In-memory: no disk seeks on the read path.
+- Single-threaded command execution: no locks or context switching between commands.
+- I/O multiplexing (epoll/kqueue): one thread handles thousands of connections.
+- Efficient data structures: for example, small lists and hashes use compact encodings (listpack).
+- Simple protocol (RESP): cheap to parse.
+
+* Redis 6+: network I/O can be multi-threaded (io-threads), but command execution is still single-threaded.
+  This is a classic interview trap.
+
+ Many clients ──▶ [ epoll event loop ] ──▶ [ single command executor ] ──▶ RAM
+                   (I/O multiplexing)       (one command at a time)
+
+Consequence: each command is atomic. The flip side is that one slow command (KEYS *, a huge SMEMBERS) blocks everyone.
+
+4. Basic commands
+
+ SET user:1001:name "Subrata"
+ GET user:1001:name
+ SET otp:9876 "4321" EX 60        # expires in 60s
+ SET lock:order:55 1 NX EX 10     # set only if not exists (lock pattern)
+ EXISTS user:1001:name
+ DEL user:1001:name
+ EXPIRE key 120
+ TTL key                          # -1 = no expiry, -2 = key doesn't exist
+ INCR page:views                  # atomic counter
+
+ Key naming convention: entity:id:field, for example order:5521:status. Use : as the separator.
+
+5. Redis vs other stores
+	              Redis	            Memcached	            RDBMS
+Storage	     RAM (+ optional disk)	RAM only	            Disk
+Data types 	 Rich structures	    Strings only	        Tables
+Persistence	       Yes	              No	                Yes
+Replication/
+clustering	       Yes	            Client-side sharding	Yes
+Threading	 Single-threaded exec	Multi-threaded	        Multi
+
+6. When NOT to use Redis
+- Dataset far bigger than affordable RAM.
+- You need complex queries, joins, or strong ACID across keys.
+- It's the sole source of truth for critical data (money) without a persistence and replication strategy.
+
+Quick cheat sheet
+- Redis = in-memory, single-threaded execution, atomic commands.
+- Fast because of RAM, event loop, and simple structures.
+- Always set a TTL on cache keys.
+- Never run KEYS * in production; use SCAN.
+
+Questions
+
+1. What is Redis, and what is it commonly used for?
+   Redis is an in-memory data structure server. It stores keys mapped to typed values (strings, hashes, lists, sets,
+   sorted sets, streams and more) in RAM, so operations take microseconds to sub-millisecond. It's used mostly
+   as a cache, and also for sessions, counters, rate limiting, leaderboards, distributed locks, queues and pub/sub.
+
+   Depth:
+
+   "Data structure server" is the key phrase. Unlike Memcached, Redis lets you do ZADD, HINCRBY or
+   LPUSH server-side and atomically, instead of read-modify-write in your app.
+   It can persist to disk (RDB/AOF) and replicate, so it can act as a primary store for some workloads,
+   but the common case is a cache in front of a database.
+
+2. How is Redis different from a traditional database?
+   An RDBMS is disk-first, with a relational schema, SQL, joins and full ACID transactions. Redis is memory-first with
+   a key-based access model, so you design around your access patterns instead of querying flexibly. It trades query
+   power and durability guarantees for speed.
+
+                            	RDBMS	                      Redis
+   Primary storage	         Disk (buffer pool in RAM)	       RAM
+   Access	                 SQL, any column, joins	          By key, plus structure-specific commands
+   Latency	                 ms	                              sub-ms
+   Durability	             WAL, strong by default	          Optional, weaker by default (RDB snapshots, AOF with fsync policy)
+   Transactions	             Full ACID, rollback	          MULTI/EXEC is atomic but has no rollback
+   Capacity                	 Bounded by disk	              Bounded by RAM
+
+   Depth: Redis isn't "a faster database". Different tool, different trade-off. A good closing line:
+   "I'd keep the source of truth in the RDBMS and use Redis to accelerate reads and handle ephemeral
+   or high-churn state."
+
+3. What does TTL return for a key with no expiry? For a missing key?
+   -1 means the key exists but has no expiry. -2 means the key doesn't exist.
+   Depth:
+
+   Otherwise it returns the remaining seconds. PTTL returns milliseconds.
+   PERSIST key removes an expiry. Overwriting a key with SET clears its TTL unless you pass KEEPTTL. This is a common
+   source of bugs, where a cache key silently becomes immortal.
+   Expiry is implemented with lazy expiration (checked on access) plus active expiration (a background
+   cycle sampling keys with TTLs), so expired keys can briefly still occupy memory.
+
+4. What does SET key val NX EX 10 do?
+   It sets key to val only if the key doesn't already exist (NX), with a 10-second expiry (EX), in one atomic command.
+   It returns OK if set, or nil if the key already existed.
+
+   Depth:
+
+   It's the building block of a simple distributed lock. Atomicity matters: the older SETNX followed by EXPIRE is two
+   commands, and a crash between them leaves a lock that never expires.
+   A correct lock needs two more things:
+   A unique token as the value (for example a UUID), not just 1.
+   Release via Lua that checks the token before deleting, so you never delete someone else's lock after yours expired.
+    if redis.call("GET", KEYS[1]) == ARGV[1] then
+      return redis.call("DEL", KEYS[1])
+    else
+      return 0
+    end
+5. Why is Redis fast despite being single-threaded?
+   Because the bottleneck for a cache is memory and network, not CPU, and single-threaded execution removes the
+   overhead that multi-threading would add. Data is in RAM, the event loop multiplexes thousands of connections on
+   one thread, commands are mostly O(1) or O(log N), and with no locks there's no contention.
+
+   Depth, the four reasons:
+
+   RAM access: no disk seeks on the read path.
+   No locking or context switching: one thread means no mutexes, no cache-line bouncing, and simple code.
+   epoll/kqueue event loop: one thread serves many sockets without blocking on any of them.
+   Efficient encodings and a cheap protocol: compact structures (listpack, intset) are CPU-cache friendly,
+   and RESP is trivial to parse.
+
+   ⚠️ Correction: "Redis is single-threaded" is a simplification. Command execution is single-threaded.
+   Redis also uses background threads for things like lazy freeing (UNLINK), closing files, and AOF fsync,
+   and since Redis 6, optional I/O threads. Saying this precisely is a good signal in interviews.
+
+   Trade-off to mention: a single slow command blocks everything. That's the price of the model.
+
+6. Redis vs Memcached: when would you pick each?
+   Default to Redis. Choose Memcached only for a simple, high-volume string cache where you want multi-core scaling
+   on one node and need nothing else.
+
+   Depth:
+
+   - Pick Redis when you need atomic counters, leaderboards, rate limiters, locks, queues, or persistence or failover.
+   - Pick Memcached when it's purely "GET/SET blobs", you want to use many cores per node, and your infra already
+     runs it.
+   - In practice most teams choose Redis because one tool covers cache plus other use cases.
+   - Don't overclaim "Redis is always faster". For simple GET/SET on a multi-core box, Memcached can match or beat a
+     single Redis instance. Redis scales out by running more instances (cluster).
+
+7. Why is KEYS * dangerous in production, and what's the alternative?
+   KEYS is O(N) over the whole keyspace and runs on the single execution thread, so it blocks every other client until
+   it finishes. On millions of keys that means seconds of stall, timeouts, and a possible cascading failure. Use SCAN.
+
+   Depth:
+
+   - SCAN cursor [MATCH pattern] [COUNT n] iterates incrementally. Each call does a small amount of work and returns
+     a new cursor, so other commands interleave. Loop until the cursor returns 0.
+   - SCAN guarantees and caveats (interviewers like these):
+   - Elements present for the entire iteration are returned.
+   - It may return duplicates, so dedupe client-side.
+   - Keys added or removed during iteration may or may not appear.
+   - COUNT is a hint, not a limit. MATCH filters after fetching, so a rare pattern can still mean lots of empty-ish
+     calls.
+   - Same family for collections: SSCAN, HSCAN, ZSCAN.
+   - Better design: don't search keys at all. Maintain an index (a Set of IDs) or use a known key naming scheme.
+   - Similar O(N) offenders: SMEMBERS and HGETALL on huge collections, LRANGE 0 -1, FLUSHALL (sync),
+     DEL on a huge key (use UNLINK).
+
+8. If command execution is single-threaded, how do you scale Redis reads and writes?
+   Scale reads with replicas, scale writes and memory by sharding across masters with Redis Cluster, and reduce
+   load per node with pipelining, avoiding big and hot keys, and local caching.
+
+                        ┌── Master A (slots 0-5460)     ── Replica A'
+    Client ──(cluster)──┼── Master B (slots 5461-10922) ── Replica B'
+                        └── Master C (slots 10923-16383)── Replica C'
+           keys → CRC16(key) mod 16384 → slot → master
+
+  Depth:
+
+  1. Vertical limits: adding cores doesn't speed up command execution on one instance. Memory and a single core cap you.
+  2. Read scaling: replicas serve reads. Replication is asynchronous, so reads can be stale. Fine for caches, risky
+     for read-your-writes.
+  3. Write and memory scaling: Redis Cluster splits the keyspace into 16384 hash slots distributed across masters.
+     Each shard has its own execution thread, so throughput scales roughly with shard count.
+  4. Cluster constraints: multi-key commands and Lua need all keys in the same slot. Use hash tags,
+     for example {user:1001}:cart and {user:1001}:profile, to co-locate.
+  5. Reduce per-node load:
+     Pipelining to cut network round trips.
+     Avoid big keys (they pin one shard).
+     Handle hot keys with local in-process cache (for example Caffeine) with short TTL,
+     key replication (key:{0..n}),
+     or client-side caching.
+  6. Alternatives to sharding: multiple Redis instances per machine to use more cores, or an HA setup with Sentinel
+     when data fits on one node.
+
+9. Redis 6 introduced I/O threads. What does that change and what doesn't it change?
+   I/O threads parallelize socket reading, writing and protocol parsing. They don't parallelize command execution,
+   which stays single-threaded, so atomicity guarantees are unchanged.
+
+    sockets ─▶ [I/O thread 1..n: read + parse] ─▶ [main thread: execute] ─▶ [I/O threads: write replies] ─▶ sockets
+
+   Depth:
+
+  - Why it exists: at high throughput with many connections or big payloads, the main thread spent a lot of time on
+    syscalls and copying data. Offloading that raised throughput significantly in benchmarks.
+  - Config: io-threads N. It's off by default. Reads are offloaded with io-threads-do-reads yes in Redis 6/7.
+  - What doesn't change: every command is still atomic and serialized, so INCR, Lua scripts and MULTI/EXEC behave
+    the same. A slow command still blocks everything
+  - When it helps: network-bound workloads (many clients, large values). When it doesn't: CPU-bound slow commands
+    or big keys. Threads won't fix HGETALL on a huge hash
+  - ⚠️ Version note: newer Redis releases (8.x) reworked I/O threading further, so check the docs for the version
+    you run before quoting specifics or numbers.
+
+10. A single HGETALL on a 5M-field hash causes latency spikes for all services. Explain why, and how you'd fix it.
+
+ This is a big key. HGETALL is O(N), so it occupies the single execution thread while it builds a giant reply,
+ and every other command queues behind it. Fix it by not reading the whole hash, by splitting the key,
+ and by protecting against it going forward.
+
+ Why it hurts everyone (not just that caller):
+
+ Blocks the event loop for the full O(N) duration.
+ Huge reply buffer: building and sending a multi-hundred-MB response consumes memory and bandwidth,
+ and can hit client-output-buffer-limit.
+ Network saturation and slow client deserialization.
+ In a cluster, the key lives on one shard, so that shard becomes the hotspot.
+ Deleting it with DEL also blocks.
+
+ Diagnose:
+
+ bash
+ redis-cli --bigkeys          # or --memkeys
+ MEMORY USAGE user:stats      # bytes for one key
+ SLOWLOG GET 10               # slow commands
+ LATENCY DOCTOR
+ HLEN user:stats              # O(1) size check
+
+ Fix, in order of preference:
+
+ 1. Fetch only what you need: HGET / HMGET for specific fields.
+ 2. Iterate incrementally: HSCAN key cursor COUNT 1000 if you truly need everything.
+ 3. Redesign the data model: shard the hash into buckets, for example stats:{id}:{hash(field) % 100},
+    so each key is small (rule of thumb: keep collections in the thousands, not millions).
+    Or store each entity as its own key or small hash.
+ 4. Question whether this belongs in Redis: a 5M-field aggregate may belong in a database or analytics store,
+    with Redis holding only the hot subset.
+ 5. Operational hygiene: delete large keys with UNLINK (async free) instead of DEL, offload heavy reads to a replica,
+    and add monitoring and alerts on big keys and slowlog.
+
+ Closing line for an interview: "Root cause is the data model, not Redis.
+ The fix is bounded collection sizes, and the guardrail is monitoring big keys before they page us."
