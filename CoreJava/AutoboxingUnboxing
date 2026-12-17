@@ -1,0 +1,487 @@
+ 1. What happens internally when Java converts primitives to wrapper objects?
+ 2. How does Integer caching work?
+ 3. Why does == sometimes return true and sometimes false?
+ 4. What happens when you compare wrapper objects?
+ 5. What are the performance and NullPointerException implications?
+
+ 1. Primitive Types vs Wrapper Classes
+ Java provides primitive data types that store actual values and corresponding wrapper classes that represent those values as objects.
+ Primitive	 Wrapper class
+ byte	     Byte
+ short	     Short
+ int	     Integer
+ long	     Long
+ float	     Float
+ double	     Double
+ char	     Character
+ boolean	 Boolean
+
+ Example:
+ int a = 10;             // Primitive
+ Integer b = 10;         // Wrapper object
+
+ The main difference:
+ - int stores a primitive integer value.
+ - Integer is an object that wraps an integer value.
+ Wrapper classes are useful when working with collections, generics and APIs that require objects
+ For example:
+ List<Integer> numbers = new ArrayList<>();
+
+ numbers.add(10);
+ numbers.add(20);
+
+ We cannot use List<int> because Java generics work with reference types, not primitive types.
+
+
+ 2. What is Autoboxing?
+ Autoboxing is the automatic conversion of a primitive data type into its corresponding wrapper class object by
+ the Java compiler.
+
+ int a = 10;
+ Integer b = a;
+ Here, Java automatically converts int into Integer.
+
+ Conceptually, the compiler performs:
+ Integer b = Integer.valueOf(a);
+
+ What happens internally?
+
+ When we assign a primitive to a wrapper object, Java uses the wrapper class's valueOf() method.
+
+ For Integer:
+ Integer b = Integer.valueOf(10);
+ This method can also reuse cached Integer objects instead of creating a new object.
+
+ public class Main {
+     public static void main(String[] args) {
+
+         int paymentAmount = 500;
+
+         Integer amount = paymentAmount;
+
+         System.out.println(amount);
+     }
+ }
+
+ Here, paymentAmount is an int, but amount is an Integer.
+
+ Java automatically performs autoboxing.
+
+ Answer:
+ Autoboxing is the automatic conversion of a primitive value into its corresponding wrapper object. Internally,
+ the compiler uses methods such as Integer.valueOf() to perform this conversion.
+
+ 3. What is Unboxing?
+ Definition:
+
+ Unboxing is the automatic conversion of a wrapper class object into its corresponding primitive data type.
+
+ Example:
+ Integer a = 100;
+
+ int b = a;
+
+
+ Here, Java automatically converts Integer into int.
+
+ Conceptually, the compiler performs:
+ int b = a.intValue();
+
+
+ Example
+ public class Main {
+     public static void main(String[] args) {
+
+         Integer amount = 500;
+
+         int paymentAmount = amount;
+
+         System.out.println(paymentAmount);
+     }
+ }
+
+
+ Here:
+ - amount is an Integer object.
+ - paymentAmount is a primitive int.
+ - Java automatically performs unboxing.
+ Answer:
+ Unboxing is the automatic conversion of a wrapper object into its corresponding primitive value.
+ For example, assigning an Integer object to an int variable internally invokes intValue().
+
+ 4. What is Integer Cache in Java?
+ This is one of the most frequently asked Java interview questions.
+ Definition:
+ Integer Cache is an optimization mechanism in Java where commonly used Integer objects are cached and reused instead of creating new objects every time.
+
+ By default, Java caches Integer values from:
+
+ -128  to 127
+ This range is inclusive.
+
+ That means:
+ - -128 is cached.
+ - 0 is cached.
+ - 127 is cached.
+ - 128 is not guaranteed to be cached by the default specification.
+ Why does Java use Integer Cache?
+ Consider this code:
+ Integer a = 10;
+ Integer b = 10;
+
+
+ Without caching, Java could create two different Integer objects.
+
+ But small integer values are frequently used in Java applications.
+
+ To reduce unnecessary object creation and improve memory efficiency, Java reuses cached Integer objects.
+ How does it work internally?
+ Consider:
+ Integer a = 10;
+
+
+ This is conceptually equivalent to:
+ Integer a = Integer.valueOf(10);
+
+
+ The Integer.valueOf() method checks whether the value exists in the cache.
+ - If it exists, Java returns the cached object.
+ - Otherwise, it creates a new Integer object.
+ Conceptual implementation:
+ public static Integer valueOf(int i) {
+
+     if (i >= -128 && i <= 127) {
+         return IntegerCache.cache[i + 128];
+     }
+
+     return new Integer(i); // Conceptual only
+ }
+
+
+ Note: This is simplified pseudocode, not the exact current JDK implementation. Modern JDKs use internal constructors
+ and may support configurable cache ranges.
+
+5. Most Important Interview Question: Why Does == Return Different Results?
+Scenario 1: Comparing Integers within the cache range
+public class Main {
+    public static void main(String[] args) {
+
+        Integer a = 100;
+        Integer b = 100;
+
+        System.out.println(a == b);
+    }
+}
+
+
+Output: true
+Why?
+1. Both values are within the default Integer cache range.
+2. Java uses Integer.valueOf().
+3. Both variables receive the same cached Integer object.
+4. == compares object references.
+5. Both references point to the same object.
+Therefore, the result is true.
+Memory representation
+Integer Cache: 100
+One shared object
+
+a
+Reference to 100
+
+
+b
+Reference to 100
+
+a == b → true
+
+Scenario 2: Comparing Integers outside the cache range
+public class Main {
+    public static void main(String[] args) {
+
+        Integer a = 128;
+        Integer b = 128;
+
+        System.out.println(a == b);
+    }
+}
+
+
+Output: false
+Why?
+1. 128 is outside the default guaranteed cache range.
+2. Java calls Integer.valueOf(128).
+3. Two separate Integer objects are created under the default cache configuration.
+4. == compares references, not values.
+5. Both references point to different objects.
+Therefore, the result is false.
+Memory representation
+a
+Integer(128)
+
+Object 1
+b
+
+Integer(128)
+
+Object 2
+a == b → false
+
+Important: The objects contain the same value, but their references are different.
+Scenario 3: Using equals() instead of ==
+
+Integer a = 128;
+Integer b = 128;
+System.out.println(a.equals(b));
+Output: true
+Why?
+- == compares object references.
+- equals() compares the actual integer values for Integer objects.
+This is why you should generally use .equals() when comparing wrapper objects for value equality.
+
+6. Integer Cache Range: Is it Always -128 to 127?
+This is a common follow-up question.
+
+The Java specification guarantees caching for Integer values from -128 to 127.
+
+However, some JVM implementations allow the upper cache limit to be increased through JVM configuration.
+
+For example, HotSpot supports:
+-XX:AutoBoxCacheMax=1000
+
+
+This can increase the upper cache limit.
+
+So:
+- -128 to 127: guaranteed.
+- Above 127: may be cached depending on JVM configuration.
+- Below -128: not guaranteed.
+Interview-ready answer:
+
+The Integer cache guarantees reuse for values between -128 and 127.
+Some JVM implementations allow the upper limit to be increased. Therefore, we should never depend on Integer caching
+for comparing values.
+
+7. Important Interview Tricky Questions
+Question 1
+Integer a = 127;
+Integer b = 127;
+
+System.out.println(a == b);
+System.out.println(a.equals(b));
+
+
+Output:
+true
+true
+
+
+Reason: Both references point to the cached object, and their values are equal.
+Question 2
+Integer a = 128;
+Integer b = 128;
+
+System.out.println(a == b);
+System.out.println(a.equals(b));
+
+
+Output under default cache configuration:
+false
+true
+
+
+Reason: Different objects, same value.
+Question 3
+int a = 128;
+Integer b = 128;
+
+System.out.println(a == b);
+
+
+Output:
+true
+
+
+Why?
+
+This is a very important distinction.
+
+Here, one operand is primitive (int) and the other is a wrapper (Integer).
+
+Java automatically unboxes b into an int.
+
+Conceptually:
+System.out.println(a == b.intValue());
+
+
+Now primitive values are compared.
+
+128 == 128 → true.
+Question 4
+Integer a = 100;
+int b = 100;
+
+System.out.println(a == b);
+
+
+Output:
+true
+
+
+Reason: Unboxing occurs, and Java compares primitive values.
+Question 5
+Integer a = null;
+
+int b = a;
+
+System.out.println(b);
+
+
+NullPointerException
+Why?
+
+Unboxing requires Java to invoke:
+a.intValue();
+
+
+But a is null.
+
+Calling a method on a null reference causes a NullPointerException.
+
+8. Does Autoboxing and Unboxing Have Performance Overhead?
+Yes.
+
+Consider:
+int sum = 0;
+
+for (int i = 0; i < 1000000; i++) {
+    sum += i;
+}
+
+
+Here, primitive arithmetic is performed.
+
+Now consider:
+Integer sum = 0;
+
+for (int i = 0; i < 1000000; i++) {
+    sum += i;
+}
+
+
+What happens internally?
+
+Conceptually:
+sum = Integer.valueOf(sum.intValue() + i);
+
+
+Every iteration involves:
+1. Unboxing sum.
+2. Performing primitive addition.
+3. Boxing the result back into Integer.
+For values outside the cache range, this can result in repeated object allocations.
+
+For frequently executed operations, this creates unnecessary overhead and additional garbage collection pressure.
+
+Answer:
+Autoboxing and unboxing introduce conversion overhead and may create unnecessary wrapper objects.
+In performance-critical code, especially loops and numerical computations, primitives are generally preferable when
+object semantics are not required.
+
+9. Integer Cache vs Integer.valueOf() vs new Integer()
+   Interviewers may ask how these approaches differ.
+   Integer a = 100;
+   Integer b = Integer.valueOf(100);
+   Integer c = new Integer(100);
+
+
+   Approach	Behaviour
+   Integer a = 100	Autoboxing; uses valueOf()
+   Integer.valueOf(100)	Uses Integer cache
+   new Integer(100)	Creates a new object
+   Important: The Integer(int) constructor has been deprecated since Java 9 and should not be used in modern Java code.
+
+   Example:
+   Integer a = Integer.valueOf(100);
+   Integer b = Integer.valueOf(100);
+
+   System.out.println(a == b);
+
+
+   Output:
+   true
+
+
+   But:
+   Integer a = new Integer(100);
+   Integer b = new Integer(100);
+
+   System.out.println(a == b);
+
+
+   Output:
+   false
+
+   Both explicitly create separate objects.
+
+10. What happens when you use Integer as a key in HashMap?
+    Map<Integer, String> map = new HashMap<>();
+
+    map.put(100, "Payment");
+
+    System.out.println(map.get(100));
+
+
+    Answer:
+
+    Java autoboxes the primitive 100 into an Integer object.
+
+    HashMap uses hashCode() and equals() to identify keys, not reference comparison using ==.
+
+    Therefore, retrieving the value using another Integer object containing 100 works correctly.
+    Q2. Can Integer values be compared using ==?
+    Answer:
+
+    Yes, but we must understand the context.
+    - If both operands are Integer objects, == compares references.
+    - If one operand is primitive and the other is Integer, unboxing occurs and values are compared.
+    For value comparison between two Integer objects, use .equals().
+    Q3. Does Integer Cache apply to other wrapper classes?
+    Yes, but caching behaviour differs.
+    Wrapper	Guaranteed caching
+    Byte	All byte values
+    Short	-128 to 127
+    Integer	-128 to 127
+    Long	-128 to 127
+    Character	0 to 127
+    Boolean	TRUE and FALSE
+    Float and Double do not provide equivalent guaranteed object caching.
+    Q4. Can autoboxing cause NullPointerException?
+    Yes.
+    Integer amount = null;
+
+    if (amount > 100) {
+        System.out.println("High amount");
+    }
+
+
+    This causes NullPointerException because Java attempts to unbox amount before comparing it with 100.
+
+    A safer approach:
+    if (amount != null && amount > 100) {
+        System.out.println("High amount");
+    }
+
+11. Quick Revision Sheet
+
+    1. Autoboxing = Primitive → Wrapper.
+    2. Unboxing = Wrapper → Primitive.
+    3. Autoboxing internally uses valueOf().
+    4. Unboxing internally uses methods like intValue().
+    5. Integer cache guarantees -128 to 127.
+    6. == compares references when both operands are objects.
+    7. .equals() compares Integer values.
+    8. Primitive vs Wrapper comparison triggers unboxing.
+    9. Unboxing a null wrapper causes NullPointerException.
+    10. Excessive boxing/unboxing can affect performance.
+
