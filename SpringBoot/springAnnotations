@@ -15,15 +15,13 @@
 
    Both work together through @SpringBootApplication
 
-   Q. If I remove @ComponentScan from @SpringBootApplication, will Spring Boot still work?
-
+** If I remove @ComponentScan from @SpringBootApplication, will Spring Boot still work?
    Yes, but there is a difference.
 
    If you remove only @ComponentScan, Spring Boot can still perform auto-configuration,
    but your custom components outside any other scanning mechanism might not be discovered automatically.
 
-   Q. If I remove @EnableAutoConfiguration, will ComponentScan still work?
-
+** If I remove @EnableAutoConfiguration, will ComponentScan still work?
    Yes. ComponentScan can still discover and register your custom beans,
    but Spring Boot's automatic infrastructure configuration will not be enabled through that annotation.
 
@@ -41,7 +39,7 @@
    creation. For our application classes, we generally use annotations like @Component, @Service and @Repository,
    which Spring discovers through component scanning
 
-   Can we use @Bean without @Configuration?
+** Can we use @Bean without @Configuration?
    Yes.
 
    You can declare @Bean methods inside a class annotated with @Component or another class that Spring processes
@@ -53,7 +51,7 @@
    - With a regular component containing @Bean methods (known as lite mode), direct method calls behave like
    normal Java method calls and may create new objects.
 
-   When do we use @Bean vs @Component?
+** When do we use @Bean vs @Component?
    @Bean
    - Applied to methods
    - Defined inside configuration classes
@@ -79,7 +77,7 @@
    We can also combine both annotations when we need to trigger a scheduled job and execute its processing
    asynchronously.
 
-   @Async – Asynchronous execution
+** @Async – Asynchronous execution
    Suppose in your ecommerce application, after a successful payment, you need to:
    1. Update the order status.
    2. Send a confirmation email.
@@ -101,7 +99,7 @@
    - Self-invocation (calling an @Async method from another method in the same class) doesn't trigger the proxy.
    - For exception handling, use CompletableFuture or an AsyncUncaughtExceptionHandler for void-returning methods.
 
-   @Scheduled – Scheduled execution
+** @Scheduled – Scheduled execution
    Suppose your ecommerce application has pending payments.
 
    You want to run a background job every 5 minutes to identify payments that are still pending and check their status.
@@ -133,3 +131,98 @@
    reconciliation runs, and consider distributed locking if multiple application instances are running.
 
 4. @Cacheable vs @CacheEvict
+   @Cacheable and @CacheEvict are Spring caching annotations used to improve application performance and maintain
+   cache consistency.
+
+   @Cacheable stores the result of a method in the cache. When the same method is called again with the same key,
+   Spring returns the cached result instead of executing the method and querying the database again.
+
+   On the other hand, @CacheEvict removes an existing cache entry when the underlying data changes,
+   preventing the application from serving stale information.
+
+   For example, in our ecommerce application, I can use @Cacheable when fetching product details and
+   @CacheEvict when an admin updates the product price
+
+** @Cacheable – Store and reuse data
+   Suppose in your ecommerce application, users frequently request product details.
+
+   Fetching product details from MySQL every time can increase database load and response time.
+
+   We can use @Cacheable to store frequently accessed product information.
+
+   Example:
+   First, enable caching
+   Then, use @Cacheable
+
+   What happens internally?
+
+   Suppose the user requests product ID 101.
+   First API call
+   1. Request: getProductById(101)
+   2. Spring checks the products cache for key 101.
+   3. Cache MISS
+       Data is fetched from MySQL.
+   4. Result is stored in the cache.
+   Second API call
+   1. Request: getProductById(101)
+   2. Cache HIT
+       Spring returns the cached result.
+   3. No database query is executed.
+
+   Important attributes:
+   Attribute	Purpose
+   value	    Cache name
+   key	        Identifies the cache entry
+   unless	    Prevents caching if the condition is true
+   condition    Determines whether caching should be applied
+
+
+
+** @CacheEvict – Remove outdated cache data
+
+   Now suppose an admin updates the price of product 101.
+   The database contains the updated price, but the cache might still contain the old price.
+   This creates a cache consistency problem.
+   We use @CacheEvict to remove the outdated entry.
+
+   What happens internally?
+   1. Admin updates product 101.
+   2. Spring executes the update method.
+   3. After successful method execution, the cache entry for product 101 is evicted by default.
+   4. Next time someone requests product 101, Spring fetches the updated data from MySQL.
+   5. The fresh result is cached again if the read method uses @Cacheable.
+
+   By default, eviction happens after successful method execution. beforeInvocation = true evicts before the method
+   executes, even if the method subsequently fails.
+
+
+** What is the difference between @CacheEvict and @CachePut?
+   This is a very common follow-up.
+   - @CacheEvict removes an existing cache entry.
+   - @CachePut always executes the method and updates the cache with the returned result.
+
+   Unlike @Cacheable, @CachePut does not skip method execution when the cache already contains the key.
+
+** What happens if multiple users update the same product simultaneously?
+   There can be cache consistency issues if updates and evictions happen concurrently.
+
+   We should consider:
+   - Database transaction management.
+   - Evicting only after successful database updates.
+   - Cache TTL (Time To Live).
+   - Distributed cache invalidation when using multiple application instances.
+
+** Does Spring Boot provide caching automatically?
+   Spring Boot provides caching abstractions, but we need to enable caching using @EnableCaching
+   and configure or select an appropriate cache provider.
+
+   Examples:
+   - ConcurrentMapCache (simple in-memory cache).
+   - Caffeine.
+   - Redis.
+   - Ehcache.
+
+** What is the limitation of @Cacheable?
+   Spring's default proxy-based caching has a self-invocation limitation.
+   If one method calls another @Cacheable method inside the same class,
+   the call bypasses the Spring proxy, so caching may not be applied.
