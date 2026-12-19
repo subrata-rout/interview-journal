@@ -1,0 +1,58 @@
+
+**** Annotations ****
+
+1. @ComponentScan vs @EnableAutoConfiguration
+   @ComponentScan is responsible for scanning the specified packages and their subpackages to identify classes
+   annotated with stereotypes like @Component, @Service, @Repository and @Controller, and registering them as
+   Spring beans in the IoC container.
+
+   On the other hand, @EnableAutoConfiguration enables Spring Boot's automatic configuration mechanism.
+   It examines the dependencies available on the classpath, existing beans and application properties to configure
+   infrastructure such as DataSource, Hibernate and transaction management.
+
+   For example, ComponentScan discovers my custom UserService class, whereas EnableAutoConfiguration can configure
+   the database infrastructure when I add the Spring Data JPA dependency.
+
+   Both work together through @SpringBootApplication
+
+   Q. If I remove @ComponentScan from @SpringBootApplication, will Spring Boot still work?
+
+   Yes, but there is a difference.
+
+   If you remove only @ComponentScan, Spring Boot can still perform auto-configuration,
+   but your custom components outside any other scanning mechanism might not be discovered automatically.
+
+   Q. If I remove @EnableAutoConfiguration, will ComponentScan still work?
+
+   Yes. ComponentScan can still discover and register your custom beans,
+   but Spring Boot's automatic infrastructure configuration will not be enabled through that annotation.
+
+   Remember this simple distinction:
+   - ComponentScan = Find and register my application beans.
+   - EnableAutoConfiguration = Configure the infrastructure my application needs.
+
+2. @Configuration vs @Bean
+   @Configuration and @Bean are used together to define beans in Spring.
+
+   @Configuration marks a class as a source of bean definitions, whereas @Bean marks a method whose returned object
+   should be registered in the Spring IoC container.
+
+   We generally use @Bean when we need to register third-party classes or when we want explicit control over object
+   creation. For our application classes, we generally use annotations like @Component, @Service and @Repository,
+   which Spring discovers through component scanning
+
+   Can we use @Bean without @Configuration?
+   Yes.
+
+   You can declare @Bean methods inside a class annotated with @Component or another class that Spring processes
+   as a bean.
+
+   However, there is an important difference:
+   - With @Configuration, Spring uses a proxy mechanism to ensure that calls between @Bean methods respect
+   the singleton bean lifecycle.
+   - With a regular component containing @Bean methods (known as lite mode), direct method calls behave like
+   normal Java method calls and may create new objects.
+
+3. @Async vs @Scheduled
+
+4. @Cacheable vs @CacheEvict
