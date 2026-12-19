@@ -53,6 +53,20 @@
    - With a regular component containing @Bean methods (known as lite mode), direct method calls behave like
    normal Java method calls and may create new objects.
 
+   When do we use @Bean vs @Component?
+   @Bean
+   - Applied to methods
+   - Defined inside configuration classes
+   - Useful for third-party classes
+   - we explicitly define object creation
+
+   @Component
+   - Applied to classes
+   - Used directly on application classes
+   - Useful for our own classes
+   - Spring discovers the class through component scanning
+
+
 3. @Async vs @Scheduled
 
 4. @Cacheable vs @CacheEvict
