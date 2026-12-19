@@ -68,5 +68,68 @@
 
 
 3. @Async vs @Scheduled
+   Both @Async and @Scheduled are used for background processing, but their purposes are different.
+
+   @Async is used when we want a method to execute asynchronously without blocking the calling thread. For example,
+   after successful payment processing, we can send email notifications in the background.
+
+   @Scheduled is used when we want a method to execute automatically at a particular time or at regular intervals.
+   For example, we can schedule a job to check pending payments every five minutes.
+
+   We can also combine both annotations when we need to trigger a scheduled job and execute its processing
+   asynchronously.
+
+   @Async – Asynchronous execution
+   Suppose in your ecommerce application, after a successful payment, you need to:
+   1. Update the order status.
+   2. Send a confirmation email.
+   3. Send an SMS notification.
+   You don't want the payment API to wait until the email and SMS are sent.
+
+   You can use @Async to execute notification tasks in the background.
+
+   What happens internally?
+   1. PaymentService calls sendEmail().
+   2. Spring's async proxy intercepts the method call.
+   3. The task is submitted to an executor/thread pool.
+   4. The calling thread can continue without waiting for the email operation to finish.
+
+   Important interview points:
+   - Requires @EnableAsync.
+   - Uses a task executor.
+   - By default, Spring can use a simple async executor if no custom executor is configured.
+   - Self-invocation (calling an @Async method from another method in the same class) doesn't trigger the proxy.
+   - For exception handling, use CompletableFuture or an AsyncUncaughtExceptionHandler for void-returning methods.
+
+   @Scheduled – Scheduled execution
+   Suppose your ecommerce application has pending payments.
+
+   You want to run a background job every 5 minutes to identify payments that are still pending and check their status.
+   You can use @Scheduled.
+
+   What happens internally?
+   1. Spring detects the @Scheduled annotation.
+   2. It registers the method with a task scheduler.
+   3. The method executes automatically at the configured interval.
+   4. It continues running according to the scheduling configuration.
+
+   Important scheduling options
+   Attribute	    Meaning
+   fixedRate	    Executes at a fixed interval between start times
+   fixedDelay	    Waits for the previous execution to finish, then waits for the configured delay
+   initialDelay	    Waits before the first execution
+   cron	            Executes according to a cron expression
+
+
+   Q. Can we use @Async and @Scheduled together?
+   Yes.
+   Suppose your payment reconciliation job processes thousands of pending transactions.
+   You can schedule the job every 5 minutes and process independent batches asynchronously.
+
+   Here:
+   - @Scheduled triggers reconciliation every 5 minutes.
+   - @Async executes the batch processing in a separate thread.
+   Production consideration: You should configure an appropriate thread pool, avoid overlapping or duplicate
+   reconciliation runs, and consider distributed locking if multiple application instances are running.
 
 4. @Cacheable vs @CacheEvict
