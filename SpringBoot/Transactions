@@ -69,26 +69,36 @@
    It joins an existing transaction if one is present; otherwise, it starts a new transaction.
 
 11. Difference between REQUIRED and REQUIRES_NEW?
-    REQUIRED participates in the current transaction if one exists. REQUIRES_NEW always suspends the current transaction (if any) and starts a completely new, independent transaction.
+    REQUIRED participates in the current transaction if one exists. REQUIRES_NEW always suspends the current transaction
+    (if any) and starts a completely new, independent transaction.
 
 12. When does Spring roll back a transaction?
+    By default, Spring rolls back on RuntimeException and Error. Checked exceptions do not trigger rollback unless
+    configured using rollbackFor.
 
-   By default, Spring rolls back on RuntimeException and Error. Checked exceptions do not trigger rollback unless configured using rollbackFor.
-   Why does @Transactional fail when a method calls another transactional method within the same class? How do you fix it?
+13. Why does @Transactional fail when a method calls another transactional method within the same class?
+    How do you fix it?
+    @Transactional works through Spring AOP proxies. The proxy intercepts method calls,
+    starts a transaction before the method executes, and commits or rolls back the transaction afterward.
+    When one method in the same class directly calls another method, it's a normal Java method call (this.method()),
+    so the call bypasses the Spring proxy. Since the proxy is not involved, Spring never gets a chance to start
+    the transaction, and the @Transactional annotation is ignored.
 
-   @Transactional works through Spring AOP proxies. The proxy intercepts method calls, starts a transaction before the method executes, and commits or rolls back the transaction afterward. When one method in the same class directly calls another method, it's a normal Java method call (this.method()), so the call bypasses the Spring proxy. Since the proxy is not involved, Spring never gets a chance to start the transaction, and the @Transactional annotation is ignored. To fix this, we should ensure the call goes through the Spring proxy, typically by moving the transactional method to another Spring-managed bean or by obtaining the proxied bean instead of calling the method directly.
+    To fix this, we should ensure the call goes through the Spring proxy,
+    typically by moving the transactional method to another Spring-managed bean or by obtaining the proxied bean
+    instead of calling the method directly.
 
-13.Will private methods work with @Transactional?
-   No,
-   The proxy cannot intercept private methods because they cannot be overridden.
+14. Will private methods work with @Transactional?
+    No,
+    The proxy cannot intercept private methods because they cannot be overridden.
 
-14.Will final methods work?
-   With CGLIB proxies, no.
-   CGLIB creates a subclass and overrides methods.
-   A final method cannot be overridden.
-   So the proxy cannot add transactional behavior.
+15. Will final methods work?
+    With CGLIB proxies, no.
+    CGLIB creates a subclass and overrides methods.
+    A final method cannot be overridden.
+    So the proxy cannot add transactional behavior.
 
-   Transaction propagation defines how a transactional method should behave when it is called from another
+**  Transaction propagation defines how a transactional method should behave when it is called from another
    transactional method.
    It determines whether the method should join the existing transaction, create a new transaction,
    suspend the existing transaction, or execute without a transaction.
