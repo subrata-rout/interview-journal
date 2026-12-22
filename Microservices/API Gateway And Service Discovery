@@ -1,0 +1,446 @@
+
+******************* API GATEWAY **********************
+
+An API Gateway is a single entry point between external clients and the backend microservices
+in a microservices architecture.
+
+Instead of allowing clients to communicate directly with multiple microservices, we expose the API Gateway.
+It receives incoming requests, identifies the target service, and routes requests to the appropriate microservice.
+
+It can also handle cross-cutting responsibilities such as:
+- Authentication and authorization.
+- Request routing.
+- Rate limiting and throttling.
+- Load balancing.
+- Logging and monitoring.
+- Request and response transformation.
+- SSL termination.
+
+******************* REVERSE PROXY ********************
+A Reverse Proxy is a server that sits between clients and backend servers.
+It receives client requests and forwards them to the appropriate backend server,
+then returns the response to the client.
+
+What does it do?
+1. Request Forwarding: Forwards incoming requests to backend servers.
+2. Load Balancing: Distributes incoming traffic across multiple backend instances.
+3. Security: Hides internal server IP addresses and protects backend infrastructure.
+4. SSL Termination: Handles HTTPS encryption and decryption.
+5. Caching: Caches frequently requested responses to reduce backend load.
+6. Compression: Compresses responses to reduce network traffic.
+Real-world example:
+
+In our ecommerce application, NGINX can act as a reverse proxy. When a client sends a request,
+NGINX forwards it to the appropriate backend server without exposing the internal server details to the client.
+
+Interview-ready answer:
+
+"A Reverse Proxy sits between clients and backend servers, forwarding incoming requests to the appropriate server
+and returning responses to clients. It helps with load balancing, security, SSL termination and caching.
+We can use NGINX as a reverse proxy in a microservices architecture."
+
+Common technologies: NGINX, HAProxy, Apache HTTP Server.
+
+Important interview distinction:
+- Forward Proxy: Acts on behalf of clients to access external servers.
+- Reverse Proxy: Acts on behalf of backend servers to handle incoming client requests.
+
+Q. How API gateway and Reverse proxy works together?
+
+A Reverse Proxy acts as an intermediary between clients and backend servers,
+whereas an API Gateway is an API management layer that handles request routing and cross-cutting concerns such as
+authentication, authorization, rate limiting and request transformation.
+
+       Client
+          |
+          v
+    NGINX (Reverse Proxy)
+          |
+          v
+     API Gateway
+          |
+     Service Discovery
+          |
+    -----------------
+    |       |       |
+  Order  Payment  Product
+  Service Service Service
+
+  Key difference:
+  - Reverse Proxy: Manages traffic between clients and backend infrastructure.
+  - API Gateway: Manages API requests and provides API-specific routing and policies.
+  Interview follow-up: An API Gateway itself can also function as a reverse proxy.
+  They are not necessarily two separate components in an architecture.
+
+In a microservices architecture, they can work together. NGINX can act as a reverse proxy and
+distribute incoming traffic across multiple API Gateway instances. The API Gateway then identifies the appropriate
+microservice and forwards the request.
+
+**************** Routing in API Gateway *******************
+
+Routing in an API Gateway is the process of directing incoming client requests to the appropriate backend
+microservice based on predefined routing rules, such as URL paths, HTTP methods, headers or query parameters.
+
+How does it work?
+1. The client sends an HTTP request to the API Gateway.
+2. The Gateway checks the configured routing rules.
+3. It identifies the target microservice based on the matching condition.
+4. It forwards the request to that service.
+5. The backend service processes the request and returns the response through the Gateway.
+
+Important terms:
+- Route: Defines the destination service.
+- Predicate: Defines the condition for matching a request.
+- Filter: Performs additional processing before or after routing.
+- Load Balancer: Selects an available instance of the target service.
+Interview-ready answer:
+
+"Routing in API Gateway determines which microservice should receive an incoming client request.
+We configure routes using predicates such as URL paths, HTTP methods or headers. For example,
+requests matching /api/orders/** are forwarded to the Order Service.
+In Spring Cloud Gateway, we define routes with a destination URI and predicates.
+We can also use lb:// with service discovery to dynamically locate and load-balance service instances."
+
+******************* Authentication and gateway ********************
+
+Authentication in an API Gateway is the process of verifying the identity of a client before allowing its request to access backend microservices.
+
+Instead of implementing authentication independently in every service, we can centralize token validation at the API Gateway.
+
+How does it work? (JWT example)
+1. The user logs in with credentials.
+2. The Authentication Service validates the credentials and generates a JWT token.
+3. The client sends subsequent API requests with the JWT token in the Authorization header.
+4. The API Gateway intercepts the request and validates the token's signature, expiration and other required claims.
+5. If the token is valid, the Gateway forwards the request to the appropriate microservice.
+6. If the token is invalid or missing, the Gateway rejects the request with 401 Unauthorized.
+
+What does the API Gateway handle?
+- JWT token validation.
+- Token expiration checks.
+- Authentication through OAuth2 / OpenID Connect.
+- Role-based access checks, where configured.
+- Rejecting unauthorized requests.
+
+"In a microservices architecture, we can centralize authentication at the API Gateway using Spring Security and JWT.
+When a client sends a request, the Gateway validates the JWT token, including its signature and expiration.
+If the token is valid, the request is forwarded to the appropriate microservice;
+otherwise, the Gateway returns an unauthorized response. This avoids duplicating token-validation logic across services.
+
+However, backend services should still enforce their own authorization and security requirements."
+
+HTTP Status	        Meaning
+401 Unauthorized	Authentication failed or credentials are missing/invalid.
+403 Forbidden	    User is authenticated but doesn't have sufficient permission.
+
+******************** Rate-limiting and Algorithms ***********************
+Rate Limiting is a technique used to control the number of requests a client can make to an API within a specific
+time period. It helps prevent API abuse, protects backend services from excessive traffic and maintains application
+stability.
+
+How does it work?
+1. A client sends requests to the API Gateway.
+2. The Gateway identifies the client using an IP address, user ID or API key.
+3. It checks how many requests the client has already made within the configured limit.
+4. If the client is within the limit, the request is forwarded to the backend service.
+5. If the limit is exceeded, the Gateway rejects the request with 429 Too Many Requests.
+
+Suppose we configure a limit of 100 requests per minute per user.
+- First 100 requests → Allowed.
+- 101st request → Rejected.
+- Once the limit resets or capacity becomes available → Requests are allowed again.
+
+Q. What are the different Rate Limiting algorithms?
+There are five commonly discussed algorithms:
+
+1. Fixed Window Counter
+- Divides time into fixed intervals, such as one minute.
+- Counts requests within each interval.
+- Counter resets when the next window starts.
+Example: 100 requests per minute.
+
+Limitation: Traffic can spike at window boundaries.
+
+2. Sliding Window Log
+- Stores timestamps of individual requests.
+- Removes timestamps outside the configured time window.
+- Allows requests only if the remaining count is below the limit.
+Limitation: Requires more memory because individual request timestamps are stored.
+
+3. Sliding Window Counter
+- Uses the current and previous window counters.
+- Estimates request count based on the overlap between windows.
+- Reduces boundary spikes without storing every request timestamp.
+4. Token Bucket
+- A bucket contains tokens that are replenished at a fixed rate.
+- Each incoming request consumes one token.
+- If tokens are available, the request is allowed; otherwise, it is rejected.
+Advantage: Allows controlled bursts of traffic.
+
+5. Leaky Bucket
+- Incoming requests enter a queue.
+- Requests are processed at a fixed rate.
+- If the queue becomes full, additional requests are rejected.
+Advantage: Maintains a relatively steady request-processing rate.
+
+Q. Which algorithm would you use in a real-world application?
+
+I would choose the algorithm based on the traffic pattern and business requirements. For example,
+Token Bucket is useful when we want to allow occasional traffic bursts while maintaining an average request rate.
+Leaky Bucket is useful when we want to process requests at a more consistent rate.
+For distributed microservices, I would use a centralized rate-limiting mechanism such as Redis to maintain counters
+across multiple API Gateway instances."
+
+Spring Cloud Gateway: Provides a built-in RequestRateLimiter filter that supports Redis-backed rate limiting
+using a token-bucket approach.
+
+Q. Why use Redis for Rate Limiting?
+When multiple API Gateway instances are running, maintaining counters locally can result in inconsistent limits
+because each instance has its own counter.
+
+Redis provides shared, centralized state so all Gateway instances can check and update the same rate-limit information.
+
+********************** Service Discovery ************************
+
+Service Discovery is a mechanism through which microservices dynamically locate and communicate with other service
+instances without maintaining their IP addresses and port numbers manually.
+
+It helps services discover available instances at runtime, especially when services scale up,
+scale down or restart dynamically.
+
+Q. Why do we need it?
+In a microservices architecture, service instances can change their IP addresses and ports.
+Maintaining these details manually creates tight coupling and makes service communication difficult to manage.
+Service Discovery solves this by allowing services to communicate using logical service names instead of
+hardcoded network addresses.
+
+Q. How does Service Discovery work?
+There are two main components:
+1. Service Registry: Maintains information about available service instances, including their network locations.
+2. Service Discovery Client: Helps a service locate another service through the registry.
+Example using Netflix Eureka:
+1. When a microservice starts, it registers itself with Eureka Server.
+2. Eureka maintains its service name, IP address and port.
+3. When another microservice needs to communicate with it, it discovers the available instances.
+4. The client-side load balancer selects an instance.
+5. The request is forwarded to the selected instance.
+
+Instead of hardcoding:
+http://192.168.1.10:8081/orders
+We can use the logical service name:
+http://ORDER-SERVICE/orders
+
+The discovery mechanism resolves the service name to an available instance.
+
+Q. What are the types of Service Discovery?
+1. Client-Side Service Discovery
+- The client queries the Service Registry.
+- It receives available service instances.
+- The client-side load balancer selects an instance.
+- The request goes directly to the selected instance.
+Example: Eureka with Spring Cloud LoadBalancer.
+
+2. Server-Side Service Discovery
+- The client sends a request to a load balancer.
+- The load balancer identifies an available service instance.
+- It forwards the request to that instance.
+- The client doesn't need to know individual service locations.
+Examples: Kubernetes Services, AWS Elastic Load Balancing.
+
+Q. What happens when a service instance goes down?
+Eureka uses heartbeats to monitor registered service instances.
+- Each instance periodically sends heartbeat signals to Eureka.
+- If heartbeats stop, Eureka can identify the instance as potentially unavailable.
+- After the configured lease expiration period, the instance can be removed from the registry.
+- Subsequent service discovery and load-balancing operations can avoid that instance, subject to registry refresh
+and caching behaviour.
+
+"Service Discovery helps microservices locate each other dynamically without hardcoding IP addresses and ports.
+We use a Service Registry like Netflix Eureka, where each service registers itself when it starts.
+Other services discover available instances using their logical service names. We can integrate
+Spring Cloud LoadBalancer to distribute requests across discovered instances. This makes service-to-service
+communication easier to manage when instances scale or restart."
+
+Important technologies:
+- Netflix Eureka – Service Registry.
+- Spring Cloud LoadBalancer – Client-side load balancing.
+- Consul – Service Discovery.
+- Kubernetes Service – Service discovery through cluster networking.
+
+********************** Client side vs Server side Discovery ***********************
+Both are mechanisms used to locate available microservice instances dynamically,
+but they differ in who is responsible for selecting the target service instance.
+
+1. Client-Side Service Discovery
+Definition:
+
+In Client-Side Service Discovery, the client queries the Service Registry to get the available service instances and uses a client-side load balancer to select one instance.
+
+How it works:
+1. Service instances register themselves with Eureka.
+2. The client queries Eureka for available instances.
+3. The client-side load balancer selects an instance.
+4. The client directly sends the request to that instance.
+Example: Netflix Eureka + Spring Cloud LoadBalancer.
+
+2. Server-Side Service Discovery
+Definition:
+
+In Server-Side Service Discovery, the client sends a request to a load balancer, which identifies the available service instances and forwards the request to the selected instance.
+
+How it works:
+1. Service instances register with a Service Registry or are tracked by the infrastructure.
+2. The client sends a request to the load balancer.
+3. The load balancer identifies an available instance.
+4. It forwards the request to that instance.
+Example: Kubernetes Service, AWS Elastic Load Balancing.
+
+3. Key Differences
+Client-Side Discovery	                          Server-Side Discovery
+Client selects the instance.	                  Load balancer selects the instance.
+Client queries service registry.	              Client communicates with load balancer.
+Requires client-side load balancing.	          Load balancing is handled by infrastructure.
+Client needs discovery integration.	              Client doesn't need to know service instances.
+Example: Eureka + Spring Cloud LoadBalancer.	 Example: Kubernetes Service.
+
+In Client-Side Service Discovery, the client communicates with the Service Registry to retrieve available service
+instances and uses a client-side load balancer to select one. For example, we can use Netflix Eureka with Spring Cloud
+LoadBalancer.
+
+In Server-Side Service Discovery, the client sends the request to a load balancer,
+which selects an available service instance and forwards the request. Kubernetes Services are a common example.
+
+The main difference is where the service-instance selection happens:
+on the client side or on the infrastructure side."
+
+Remember:
+Client-side discovery means the client selects the instance;
+server-side discovery means the load balancer selects it.
+
+************************* Service Registry ******************************
+
+A Service Registry is a centralized database that maintains information about available microservice instances,
+such as their service name, IP address and port number.
+It allows microservices to discover and communicate with each other dynamically without hardcoding network locations.
+
+What does it do?
+1. Service Registration: Registers service instances when they start.
+2. Service Discovery: Helps other services locate registered instances.
+3. Health Monitoring: Tracks service availability through heartbeats or health checks.
+4. Service Deregistration: Removes instances when they shut down or become unavailable, depending on registry configuration.
+5. Dynamic Scaling: Maintains updated information as service instances are added or removed.
+
+How does it work? (Eureka example)
+1. When a microservice starts, it registers itself with Eureka Server.
+2. Eureka stores its service name, IP address and port.
+3. Other microservices query Eureka to discover available instances.
+4. Spring Cloud LoadBalancer selects an instance.
+5. The request is forwarded to the selected instance.
+
+Suppose we have three Order Service instances:
+Eureka Server
+     |
+     |-- ORDER-SERVICE
+            |-- 192.168.1.10:8081
+            |-- 192.168.1.11:8081
+            |-- 192.168.1.12:8081
+
+Payment Service can discover Order Service using its logical service name instead of maintaining individual
+IP addresses.
+
+Service Registry is a centralized component that maintains information about available microservice instances,
+including their network locations. Services register themselves when they start, and other services use the registry
+to discover them dynamically. We can use Netflix Eureka as a Service Registry along with Spring Cloud LoadBalancer for
+selecting available instances. It helps manage dynamic service instances without hardcoding IP addresses and ports."
+
+Common technologies: Netflix Eureka, Consul, Zookeeper.
+Important follow-up: What is the difference between Service Registry and Service Discovery?
+- Service Registry: Stores information about registered service instances.
+- Service Discovery: The mechanism through which services locate available instances using the registry.
+
+Remember: Eureka Server is the Service Registry; discovering an Order Service through Eureka is Service Discovery.
+
+*********************** Load Balancing and Algo *************************
+
+Load Balancing is the process of distributing incoming requests across multiple instances of a service to prevent
+any single instance from becoming overloaded. It improves application availability, scalability and performance.
+
+What does it do?
+1. Distributes incoming traffic across multiple service instances.
+2. Prevents a single instance from handling all requests.
+3. Improves availability by avoiding unhealthy instances.
+4. Supports horizontal scaling by distributing traffic across newly added instances.
+5. Helps improve application performance and resource utilization.
+
+Suppose our Order Service has three running instances:
+         Incoming Requests
+                 |
+          Load Balancer
+                 |
+       ---------------------
+       |         |         |
+    Order-1   Order-2   Order-3
+
+The Load Balancer distributes incoming requests across these instances based on its configured algorithm.
+
+Q. What are the different Load Balancing algorithms?
+1. Round Robin
+- Distributes requests sequentially across available instances.
+- Each instance gets a turn.
+Request 1 → Instance 1
+Request 2 → Instance 2
+Request 3 → Instance 3
+Request 4 → Instance 1
+
+Limitation: Doesn't consider the current workload or processing capacity of instances.
+
+2. Weighted Round Robin
+- Assigns different weights to instances based on their capacity.
+- Instances with higher weights receive more requests.
+Instance 1 → Weight 5
+Instance 2 → Weight 3
+Instance 3 → Weight 2
+Instance 1 receives a larger share of traffic.
+
+3. Least Connections
+- Sends requests to the instance with the fewest active connections.
+- Useful when requests have different processing durations.
+4. Weighted Least Connections
+- Considers both active connections and instance capacity.
+- Higher-capacity instances can handle a larger share of connections.
+5. IP Hash
+- Uses the client's IP address to determine which instance receives the request.
+- Helps maintain client-to-instance consistency.
+6. Random
+- Selects an available instance randomly for each request.
+- Simple to implement but doesn't necessarily consider workload.
+
+Q. What is the difference between Client-Side and Server-Side Load Balancing?
+
+Client-Side	                                  Server-Side
+Load balancing happens at the client.	      Load balancing happens at the server-side infrastructure.
+Client selects an instance.	                  Load balancer selects an instance.
+Uses service discovery.	                      Uses an intermediary load balancer.
+Example: Spring Cloud LoadBalancer.	          Example: NGINX, AWS ALB.
+
+Q. Which Load Balancing algorithm is used in Spring Cloud LoadBalancer?
+
+"Spring Cloud LoadBalancer supports different instance-selection strategies.
+Its default implementation uses a Round Robin approach, where requests are distributed sequentially across available
+service instances. We can also customize the selection strategy depending on application requirements."
+
+
+Load Balancing distributes incoming requests across multiple instances of a microservice to avoid overloading
+a single instance and improve availability and scalability.
+
+For example, if we have three Order Service instances, the load balancer distributes incoming requests among them.
+Common algorithms include Round Robin, Weighted Round Robin, Least Connections and IP Hash.
+
+In Spring Boot microservices, we can use Spring Cloud LoadBalancer with Eureka for client-side load balancing,
+where service instances are discovered dynamically and requests are distributed across available instances.
+
+
+Important distinction to remember:
+- Service Registry → Maintains service-instance information.
+- Service Discovery → Finds available service instances.
+- Load Balancer → Selects an instance to handle the request.

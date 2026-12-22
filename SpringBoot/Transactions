@@ -152,4 +152,22 @@
   Also, REQUIRES_NEW creates an independent transaction, and @Transactional doesn't provide a distributed transaction
   across microservices."
 
+*** When @Transactional does nothing ***
+    Q. You added @Transactional, but the rollback did not happen. Why?
+
+    1. Self-invocation.
+       Spring applies @Transactional through a proxy. If methodA() calls methodB() inside the same class,
+       the call never goes through the proxy, so methodB()'s transaction settings are ignored.
+
+    2. Private methods.
+      The proxy cannot intercept them, so @Transactional on a private method does nothing.
+
+    3. Checked exceptions.
+       By default Spring rolls back only on RuntimeException and Error.
+       Throw a checked exception and the data is committed, unless you add rollbackFor.
+       Catching the exception yourself. If you catch it and do not rethrow, Spring never sees a failure.
+
+    Fixes: move the method to another bean, keep transactional methods public,
+    use rollbackFor = Exception.class where it makes sense, and rethrow after logging.
+
 
