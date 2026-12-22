@@ -171,3 +171,39 @@
     use rollbackFor = Exception.class where it makes sense, and rethrow after logging.
 
 
+1️⃣ What is AOP?
+AOP separates cross-cutting concerns like logging, security, caching, and transactions from business logic,
+keeping code clean and maintainable.
+
+2️⃣ What is Transaction Management?
+
+It ensures a group of database operations succeeds or fails as one unit, maintaining data consistency.
+
+3️⃣ What is @Transactional?
+
+A Spring annotation used to manage database transactions automatically.
+
+4️⃣ Internal Working of @Transactional
+
+* Spring creates an AOP proxy.
+* The proxy intercepts method calls.
+* TransactionInterceptor communicates with PlatformTransactionManager.
+* Transaction begins.
+* Business logic executes.
+* Success → Commit.
+* Rollback-triggering exception → Rollback.
+
+5️⃣ Important Interview Questions
+
+1. What is AOP and why do we use it?
+2. How does Spring AOP work internally?
+3. JDK Dynamic Proxy vs CGLIB Proxy?
+4. How does @Transactional work internally?
+5. What is PlatformTransactionManager?
+6. Checked vs unchecked exceptions in rollback?
+7. Why does self-invocation break @Transactional?
+8. What happens when an internal method throws RuntimeException?
+9. What happens if we catch that exception?
+10. What are propagation and isolation levels?
+
+
