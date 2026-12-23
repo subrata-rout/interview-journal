@@ -1,0 +1,9 @@
+
+** Step 1 — What IS a LinkedList?
+   Think of it like a train 🚂
+   [Data|Next] → [Data|Next] → [Data|Next] → null
+      Node 1         Node 2         Node 3
+
+  - Each Node has 2 things: data + pointer to next node
+  - Head is just the reference to the first node
+  - Last node points to null (end of list)
