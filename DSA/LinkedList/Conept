@@ -22,3 +22,22 @@
        }
    }
 
+** Build the LinkedList Class (just head)
+
+    class LinkedList {
+        Node head; // just stores reference to first node
+
+        // constructor - empty list
+        LinkedList() {
+            head = null;
+        }
+    }
+
+Visualize:
+    Empty list:   head → null
+
+    After adding 10:  head → [10|null]
+
+    After adding 20:  head → [10|next] → [20|null]
+
+    After adding 30:  head → [10|next] → [20|next] → [30|null]
