@@ -7,3 +7,18 @@
   - Each Node has 2 things: data + pointer to next node
   - Head is just the reference to the first node
   - Last node points to null (end of list)
+
+** Step 2 — Build the Node Class
+
+   // A Node is just a box with 2 things inside
+   class Node {
+       int data;    // the value
+       Node next;   // pointer to next node
+
+       // constructor
+       Node(int data) {
+           this.data = data;
+           this.next = null; // by default points to nothing
+       }
+   }
+
