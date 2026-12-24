@@ -116,7 +116,56 @@
       6. If the gateway still cannot confirm the result, keep it PENDING and retry reconciliation later.
 
 2. Order Service publishes an event, but Notification Service is down. What happens?
+   1. Order Service publishes an OrderCreated event to a Kafka topic.
+   2. Notification Service is unavailable, so it cannot consume the event.
+   3. Kafka retains the event according to the topic's retention policy.
+   4. When Notification Service recovers, its consumer resumes from its last committed offset.
+   5. It processes the unconsumed events in partition order.
+
+   "Kafka retains events in topics even when a consumer service is unavailable. Once the Notification Service
+   comes back online, its consumer resumes from the last committed offset and processes the pending events.
+   Kafka maintains ordering within each partition.
+
+   I would also implement idempotent event processing to prevent duplicate notifications."
+
+   ***
+   Suppose Notification Service processes an event successfully and sends an email,
+   but crashes before committing the Kafka offset. What happens when it restarts?
+
+   What happens?
+   Let's say the Notification Service receives an event at offset 105.
+   1. Kafka delivers event 105 to the consumer.
+   2. Notification Service successfully sends the email.
+   3. Before committing offset 105, the service crashes.
+   4. When it restarts, Kafka sees that the offset was not committed.
+   5. Kafka delivers event 105 again.
+   6. The service may send the same email a second time.
+
+   This is called at-least-once delivery.
+
+   How would you prevent duplicate emails?
+   Use idempotent consumer processing.
+   - Assign every event a unique eventId.
+   - Before sending the email, check whether that event has already been processed.
+   - Store the processing status in a database.
+   - If the event has already been processed, skip it.
+
+   "If the consumer crashes after processing an event but before committing its offset, Kafka will redeliver that
+   event when the consumer restarts. This can cause duplicate emails. To handle this, I would implement idempotent
+   consumer processing using a unique event ID and maintain processed-event records. This ensures duplicate deliveries
+   don't result in duplicate business actions."
+
+   ** Remember these three concepts
+   - At-most-once: An event may be lost, but isn't redelivered.
+   - At-least-once: An event is retried, but may be processed more than once.
+   - Exactly-once: Processing effects are guaranteed once within a defined transactional boundary;
+     external side effects such as emails need additional idempotency handling.
+
+
 3. Kafka delivers the same event twice. How do you prevent duplicate processing?
+
 4. Inventory Service updates stock, but Order Service fails. How do you maintain consistency?
+
 5. How would you design an order workflow using synchronous and asynchronous communication?
+
 6. How do you guarantee that an event is not lost when a database transaction succeeds but publishing the event fails?
