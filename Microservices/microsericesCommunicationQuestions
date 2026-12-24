@@ -1,0 +1,6 @@
+1. Payment Service takes 30 seconds to respond. How would you handle it?
+2. Order Service publishes an event, but Notification Service is down. What happens?
+3. Kafka delivers the same event twice. How do you prevent duplicate processing?
+4. Inventory Service updates stock, but Order Service fails. How do you maintain consistency?
+5. How would you design an order workflow using synchronous and asynchronous communication?
+6. How do you guarantee that an event is not lost when a database transaction succeeds but publishing the event fails?
