@@ -1,4 +1,120 @@
 1. Payment Service takes 30 seconds to respond. How would you handle it?
+   1. First, understand the problem
+   Suppose a customer places an order and Order Service calls Payment Service.
+   Customer
+      |
+      v
+   Order Service
+      |
+      v
+   Payment Service
+      |
+      v
+   Payment Gateway
+      |
+      | (Taking 30 seconds)
+      v
+   Response
+
+   The problem is that the Payment Service is responding slowly.
+
+   This can cause:
+   - Increased API response time.
+   - Request timeouts.
+   - Thread or connection resource exhaustion.
+   - Poor customer experience.
+   - Duplicate payment risks if the request is retried blindly.
+
+   2. How would we handle it?
+   Step 1: Configure Timeout
+
+   Set a reasonable timeout for communication between Order Service and Payment Service.
+
+   For example, if the configured timeout is 5 seconds and Payment Service doesn't respond, Order Service stops waiting for that synchronous call.
+
+   Step 2: Don't immediately retry the payment
+
+   This is very important.
+
+   A timeout doesn't necessarily mean the payment failed.
+
+   For example:
+   - Payment Gateway successfully processes the payment.
+   - But its response takes longer than expected.
+   - Order Service experiences a timeout.
+   If we retry immediately, the customer might get charged twice.
+
+   Step 3: Maintain Payment Status
+
+   Maintain a payment status in the database, such as:
+   - PENDING
+   - SUCCESS
+   - FAILED
+   If the payment outcome is unknown, keep it PENDING until we confirm the actual result.
+
+   Step 4: Notify the customer
+
+   Your suggestion comes here.
+
+   We can inform the customer:
+
+   "Your payment is being processed. Please wait while we confirm the transaction."
+
+   We can show a pending status on the order page and update the customer when the final result is available.
+
+   Step 5: Resolve the payment asynchronously
+
+   We can use:
+   - Payment Gateway webhooks to receive payment status updates.
+   - A background reconciliation process to check transactions whose status remains pending.
+   - Idempotency keys to prevent duplicate payment processing.
+   Step 6: Circuit Breaker
+
+   If Payment Service continuously responds slowly or fails, we can use Resilience4j Circuit Breaker to prevent
+   repeated calls to an unhealthy service.
+
+   "I would first configure appropriate connection and response timeouts between Order Service and Payment Service
+   so that the calling service doesn't wait indefinitely.
+
+   If Payment Service doesn't respond within the configured timeout, I wouldn't immediately retry the payment
+   because a timeout doesn't necessarily mean the payment failed. The payment gateway might have processed
+   the transaction but failed to return the response on time.
+
+   I would maintain the payment status as PENDING and inform the customer that the payment is being processed.
+
+   Then I would use payment gateway webhooks or a background reconciliation mechanism to verify the actual
+   payment status. I would also implement idempotency to prevent duplicate charges if a retry becomes necessary.
+
+   Additionally, I would use a Circuit Breaker to prevent repeated calls if the Payment Service is consistently
+   unhealthy."
+
+   ***
+   * Why not retry immediately?
+     Risk of duplicate payment
+   * What if the gateway processed payment but response was lost?
+     Webhook/reconciliation
+   * How do you prevent duplicate payment?
+     Idempotency key
+   * What if Payment Service is continuously down?
+     Circuit Breaker
+   * How does the customer know the result?
+     Pending status + notification
+   * What if webhook is also delayed?
+     Background reconciliation
+
+   ** Suppose the Payment Gateway successfully deducts money from the customer's account,
+      but Payment Service crashes before updating the payment status in MySQL.
+
+      Since the Payment Service crashed before updating MySQL, our database might still show PENDING.
+
+      We start a reconciliation process:
+      1. Fetch pending transactions from MySQL.
+      2. Use the transaction ID or gateway reference to query the payment gateway.
+      3. Check the actual payment status.
+      4. If payment succeeded, update MySQL to SUCCESS.
+      5. If payment failed, update it to FAILED.
+      6. If the gateway still cannot confirm the result, keep it PENDING and retry reconciliation later.
+
 2. Order Service publishes an event, but Notification Service is down. What happens?
 3. Kafka delivers the same event twice. How do you prevent duplicate processing?
 4. Inventory Service updates stock, but Order Service fails. How do you maintain consistency?
