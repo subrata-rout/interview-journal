@@ -1,0 +1,171 @@
+**
+ 1. What is multithreading in Java?
+  What Is a Thread:- A thread is like a lightweight subprocess. It’s a separate path of execution within a program.
+  Every Java application has at least one thread—the main thread—but you can create more to do work in parallel.
+
+ Multithreading means:
+ Running two or more threads simultaneously within a single process.
+ Ideal for tasks that can happen independently (e.g., reading a file while processing user input).
+ It improves the performance and responsiveness of your application.
+
+  Real-World Analogy
+ Imagine you’re processing orders in an E-commerce app:
+
+ One thread handles payment.
+ One processes inventory.
+ One sends a confirmation email.
+ All tasks run in parallel, so the user does not have to wait for each one to finish sequentially.
+ That’s multithreading at work.
+
+ 2. How is a thread created in Java?
+ There are three main ways to create a thread in Java:
+ 🔹 1. By Extending the Thread Class
+ You override the run() method, then create and start the thread.
+
+ class MyThread extends Thread {
+     public void run() {
+         System.out.println("Thread running");
+     }
+ }
+ MyThread t1 = new MyThread();
+ t1.start();
+
+ 🧠 When to use: If you don’t need to extend any other class (since Java doesn't support multiple inheritance).
+
+ 🔹 2. By Implementing the Runnable Interface
+ You define the thread logic inside the run() method and pass it to a Thread object.
+ java
+ Runnable task = () -> System.out.println("Runnable thread running");
+ Thread t2 = new Thread(task);
+ t2.start();
+
+ 🧠 Why better? More flexible (you can extend another class) and preferred in real-world code.
+ Also enables clean use of lambdas (Java 8+).
+
+ 🔹 3. By Implementing the Callable Interface
+ Callable is like Runnable but returns a result and can throw exceptions. It's executed using an ExecutorService.
+
+ Callable<String> task = () -> "Callable result";
+ ExecutorService executor = Executors.newSingleThreadExecutor();
+ Future<String> future = executor.submit(task);
+ String result = future.get();
+ System.out.println(result);
+ executor.shutdown();
+
+ 🧠 When to use: When you need to return a value or handle exceptions.
+
+ 3. What is the difference between extending `Thread` and implementing `Runnable`?
+ ✅ Difference Between Extending Thread vs Implementing Runnable
+ Aspect
+ Thread (Extending)
+ Runnable (Implementing)
+ Design Flexibility
+ Can’t extend any other class
+ Can still extend another class
+ Code Reusability
+ Logic is tightly coupled with the thread
+ Encourages separation of task and thread execution
+ Preferred Approach
+ Less preferred in real-world code
+ More flexible and widely used
+ Lambda Support (Java 8)
+ ❌ (not a functional interface)
+ ✅ Clean lambda syntax possible
+ Example Usage
+ new MyThread().start();
+ new Thread(new MyRunnable()).start();
+
+ 💬 How to Say It in an Interview:
+  "While both are used to create threads, extending the Thread class locks me into a single inheritance chain.
+  Implementing Runnable is preferred—it keeps my logic modular and testable, and I can pass the task to
+  multiple threads or thread pools. Also, since Runnable is a functional interface, Java 8 allows lambda expressions,
+  which make code shorter and clearer."
+
+**
+Q. What is the difference between ExecutorService and Thread Pool?
+   Thread pool is the collection of worker threads.
+   Executor service is the API that manages the thread pool.
+   It provides methods to submit tasks, retrieve results and shuts down the thread pool and configures its behaviour.
+   the thread pool is the resource, while ExecutorService is the manager that controls that resource.
+
+**
+Q. What is a thread pool?
+   A thread pool is a collection of reusable worker threads.
+   Instead of creating a new thread for every task, tasks are assigned to existing threads.
+   After completing a task, the thread returns to the pool and waits for the next task.
+
+**
+Q. How does a thread pool work internally?
+ When a task is submitted, the Executor checks whether an idle worker thread is available.
+ If yes, that worker immediately executes the task.
+ If all workers are busy, the task is placed into the work queue.
+ When a worker completes its current task, it takes the next task from the queue.
+ Threads are reused instead of being destroyed after every task.
+
+**
+ Q.What is CompletableFuture?
+ CompletableFuture is a class introduced in Java 8 that helps us write asynchronous and non-blocking code. It extends the capabilities of Future by allowing us to chain multiple asynchronous operations, combine the results of multiple tasks, and handle exceptions more elegantly.
+ With Future, I could submit a task to run asynchronously, but retrieving the result using get() blocks the calling thread. CompletableFuture overcomes this limitation by providing callback methods like thenApply(), thenCompose(), and thenAccept(), so the next operation starts automatically when the previous one completes.
+
+**
+Q. Why was CompletableFuture introduced when Future already existed?
+ Future solved one problem: it allowed tasks to execute asynchronously. However, it had several limitations.
+ First, retrieving the result using future.get() blocks the calling thread.
+ Second, Future doesn't provide an easy way to chain multiple asynchronous operations.
+ Third, combining the results of multiple asynchronous tasks is cumbersome.
+ CompletableFuture addresses these issues by providing a fluent API for asynchronous programming, allowing tasks to execute independently and continue automatically when previous tasks finish.
+
+**
+Q. What is a race condition?
+
+ A race condition occurs when two or more threads access and modify shared data at the same time,
+ and the final result depends on the order in which the threads execute.
+
+ Since thread scheduling is controlled by the JVM and the operating system,
+ we cannot predict which thread will execute first. This can lead to inconsistent or incorrect results.
+
+ There are multiple approaches depending on the requirement:
+ synchronized
+ ReentrantLock
+ AtomicInteger
+ Database locking (for distributed applications)
+
+**
+Q.What is ExecutorService?
+ ExecutorService is a high-level concurrency framework introduced in Java to manage asynchronous task execution
+ using a pool of reusable threads.
+
+ Before ExecutorService, developers had to create and manage threads manually using new Thread().
+ This approach doesn't scale well because creating and destroying threads repeatedly is expensive.
+ ExecutorService separates task submission from thread management. As a developer, I submit tasks,
+ and the ExecutorService decides which thread should execute them and when.
+
+**
+Q. What is ReentrantLock?
+ ReentrantLock is a class from java.util.concurrent.locks used for thread synchronization, similar to synchronized.
+
+ The advantage is that it gives us more control—for example, we can use tryLock() with a timeout,
+ interrupt a thread waiting for a lock, or configure fairness.
+ It's called reentrant because the same thread can acquire the same lock multiple times without getting blocked.
+ We just need to make sure we call unlock() properly, usually inside a finally block.
+
+**
+Q. What is synchronization?
+ Synchronization is a mechanism used to control access to shared resources when multiple threads are running
+ concurrently. It ensures that only one thread can execute the critical section at a time, preventing race conditions
+ and maintaining data consistency.
+ In Java, we can achieve synchronization using synchronized, ReentrantLock, or other concurrency utilities.
+
+**
+ synchronized vs ReentrantLock,
+
+ - Both are used for synchronization and ensure that only one thread can access a critical section at a time.
+ - synchronized is simpler and automatically releases the lock when the method/block finishes.
+ - ReentrantLock gives more control. For example, we can use tryLock() with a timeout, interrupt a waiting thread,
+   or enable fairness. But we have to explicitly call unlock(), usually inside finally.
+ - So, for simple synchronization I prefer synchronized; when I need advanced locking features, I use ReentrantLock.
+
+
+
+
+
