@@ -163,6 +163,15 @@
 
 
 3. Kafka delivers the same event twice. How do you prevent duplicate processing?
+   1. Every event should have a unique event ID.
+   2. Before processing, check whether that event ID has already been processed.
+   3. If processed, skip it.
+   4. Otherwise, perform the business operation and record the event ID.
+
+   "Kafka supports at-least-once delivery, so duplicate event delivery is possible. I would implement an idempotent
+   consumer using a unique event ID and maintain a processed-events table. Before processing an event, the consumer
+   checks whether it has already been handled. If yes, it skips the event; otherwise, it processes and records it.
+   This prevents duplicate business operations."
 
 4. Inventory Service updates stock, but Order Service fails. How do you maintain consistency?
 
