@@ -1,0 +1,54 @@
+
+
+** Spring Core
+
+1. What is the Spring Framework?
+2. What is Dependency Injection?
+3. What is Inversion of Control?
+4. What is the difference between IoC and DI?
+5. What is a Spring Bean?
+6. What are the different bean scopes?
+7. What is the difference between @Component, @Service and @Repository?
+8. What is the difference between @Bean and @Component?
+9. What is @Configuration?
+10. What is the difference between @ComponentScan and @EnableAutoConfiguration?
+11. How does Spring Boot auto-configuration work?
+12. What is ApplicationContext?
+13. What is the bean lifecycle?
+14. Why is constructor injection preferred?
+15. What happens when two beans of the same type exist?
+
+** Spring MVC and REST APIs
+16. Explain the complete request lifecycle in Spring MVC.
+17. What is DispatcherServlet?
+18. What is the difference between @Controller and @RestController?
+19. What is the difference between @RequestParam and @PathVariable?
+20. What is the difference between @RequestBody and @ResponseBody?
+21. What is ResponseEntity?
+22. How do you implement global exception handling?
+23. What is @ControllerAdvice?
+24. How do you implement request validation?
+25. How do you implement pagination and sorting?
+26. How do you version REST APIs?
+27. What are HTTP methods and their differences?
+28. What is the difference between PUT and PATCH?
+29. What is idempotency in REST APIs?
+30. How do you secure REST APIs?
+31. How do you handle API rate limiting?
+32. How do you improve REST API performance?
+
+** Spring Security
+   33. How does Spring Security work internally?
+   34. What is the SecurityFilterChain?
+   35. What is the difference between authentication and authorization?
+   36. What is JWT?
+   37. Explain the JWT authentication flow.
+   38. Where do you validate JWT tokens?
+   39. What happens when a JWT expires?
+   40. What is refresh token rotation?
+   41. What is OAuth 2.0?
+   42. What is the difference between OAuth 2.0 and JWT?
+   43. What is CSRF?
+   44. What is CORS?
+   45. How do you implement role-based access control?
+   46. How do you secure payment APIs?
