@@ -1,0 +1,25 @@
+
+
+1. What is ORM?
+2. What is Hibernate?
+3. What is JPA?
+4. What is the difference between Hibernate and JPA?
+5. What is an Entity?
+6. What is the Entity lifecycle?
+7. What is the Persistence Context?
+8. What is dirty checking?
+9. What is the first-level cache?
+10. What is the second-level cache?
+11. What is lazy loading?
+12. What is eager loading?
+13. What is the N+1 query problem?
+14. How do you resolve the N+1 problem?
+15. What is the difference between save() and saveAndFlush()?
+16. What is the difference between get() and load() in Hibernate?
+17. What are cascade types?
+18. What is orphanRemoval?
+19. What is the difference between OneToOne, OneToMany and ManyToMany?
+20. What is JPQL?
+21. What is the difference between JPQL and native SQL?
+22. How do you optimize JPA queries?
+23. How do you implement pagination with Spring Data JPA?
