@@ -1,0 +1,39 @@
+
+
+Docker
+1. What is Docker?
+2. Why do we use Docker in microservices?
+3. What is a Docker image?
+4. What is a Docker container?
+5. What is the difference between an image and a container?
+6. What is a Dockerfile?
+7. What is a Docker volume?
+8. What is Docker networking?
+9. What is Docker Compose?
+10. How do you containerize a Spring Boot application?
+11. How do you pass environment-specific configurations?
+12. How do you troubleshoot a failing container?
+
+CI/CD and GitHub Actions
+13. What is CI/CD?
+14. What are the stages of your CI/CD pipeline?
+15. How does GitHub Actions work?
+16. What is a workflow?
+17. What is a GitHub Actions runner?
+18. How do you run unit tests in a pipeline?
+19. How do you handle failed builds?
+20. How do you manage secrets?
+21. How do you deploy Docker images?
+22. How do you implement rollback?
+23. How do you differentiate staging and production deployments?
+
+Blue-green deployment
+24. What is blue-green deployment?
+25. How does blue-green deployment work?
+26. What is the difference between blue-green and rolling deployment?
+27. How do you route traffic between blue and green environments?
+28. How do you perform rollback?
+29. How do you handle database schema changes?
+30. How do you achieve zero-downtime deployment?
+31. What happens if the new version has a production bug?
+32. How did you implement blue-green deployment in your project?
