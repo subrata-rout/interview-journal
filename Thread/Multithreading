@@ -34,7 +34,7 @@
 
  🔹 2. By Implementing the Runnable Interface
  You define the thread logic inside the run() method and pass it to a Thread object.
- java
+
  Runnable task = () -> System.out.println("Runnable thread running");
  Thread t2 = new Thread(task);
  t2.start();
@@ -62,7 +62,7 @@
  Design Flexibility
  Can’t extend any other class
  Can still extend another class
- Code Reusability
+ Code Re usability
  Logic is tightly coupled with the thread
  Encourages separation of task and thread execution
  Preferred Approach
