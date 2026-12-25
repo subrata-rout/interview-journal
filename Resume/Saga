@@ -1,0 +1,22 @@
+1. What is the Saga pattern?
+2. Why do we need Saga in microservices?
+3. What problem does Saga solve?
+4. What are the two Saga implementation approaches?
+5. What is Saga orchestration?
+6. What is Saga choreography?
+7. Which approach did your project use?
+8. How does a Saga transaction work?
+9. What is a compensating transaction?
+10. How do you handle Saga failures?
+11. How do you maintain transaction state?
+12. How do you make Saga steps idempotent ?
+
+13. What if a compensation transaction also fails?
+14. What if the payment succeeds but inventory reservation fails?
+15. What happens if the orchestrator crashes?
+16. How do you resume an interrupted Saga?
+17. How do you prevent duplicate Saga execution?
+18. How do you monitor Saga execution?
+19. What is the difference between Saga and traditional database transactions?
+20. What are the limitations of Saga?
+

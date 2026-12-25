@@ -37,14 +37,4 @@
 31. What is the Outbox pattern?
 32. What is the difference between 2PC and Saga?
 
-** Scenario-based questions
-33. Payment Service takes 30 seconds to respond. How would you handle it?
-34. Order Service is down, but Payment Service is working. What happens?
-35. A service processes an event but crashes before committing the Kafka offset. What happens?
-36. Kafka delivers the same event twice. How do you prevent duplicate processing?
-37. Two services update the same business entity. How do you maintain consistency?
-38. How do you handle events arriving out of order?
-39. What happens when a downstream service is unavailable?
-40. How do you prevent a retry storm?
-41. How do you handle partial failures in a distributed transaction?
-42. How would you design a reliable notification system?
+
