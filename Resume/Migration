@@ -1,0 +1,29 @@
+*** Main questions
+
+1. Why did your team decide to migrate from monolith to microservices?
+2. What problems did you face with the existing monolithic architecture?
+3. What is the Strangler Fig pattern?
+4. Why did you choose Strangler Fig instead of a complete rewrite?
+5. How did you identify service boundaries?
+6. How did you break down the monolith?
+7. Which modules were extracted first?
+8. How did you migrate existing APIs?
+9. How did you manage communication between old and new systems?
+10. How did you manage database dependencies during migration?
+11. How did you ensure backward compatibility?
+12. How did you avoid downtime during migration?
+13. What challenges did you face during migration?
+14. How did you validate that the migrated services behaved correctly?
+15. What was your personal contribution?
+
+** Follow-ups
+16. How did you prevent duplicate processing between the monolith and new services?
+17. What if the new microservice fails after traffic is redirected?
+18. How did you roll back a migration?
+19. How did you manage transactions across extracted services?
+20. How did you handle shared database dependencies?
+21. What problems did microservices introduce that didn't exist in the monolith?
+22. How did you measure the 60% maintainability improvement?
+23. How did you measure the 45% deployment-speed improvement?
+24. Would you recommend microservices for every application?
+25. If you were redesigning the migration today, what would you change?
