@@ -1,0 +1,12 @@
+1. Why did you choose microservices over a monolith?
+2. When would you choose a monolith over microservices?
+3. How do you decide whether to introduce a new service?
+4. How do you decide between synchronous and asynchronous communication?
+5. When would you choose Kafka over REST?
+6. How do you decide whether a database should be SQL or NoSQL?
+7. How do you identify performance bottlenecks?
+8. How do you decide whether an API needs caching?
+9. How do you approach a system that is becoming difficult to maintain?
+10. How do you balance performance and maintainability?
+11. How do you handle technical debt?
+12. How do you evaluate a new technology before introducing it?
