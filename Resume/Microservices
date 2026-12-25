@@ -1,0 +1,50 @@
+
+
+** Fundamentals
+1. What are microservices?
+2. What are the advantages and disadvantages of microservices?
+3. What is the difference between monolithic and microservices architecture?
+4. How do you identify microservice boundaries?
+5. What is bounded context?
+6. What is service discovery?
+7. What is API Gateway?
+8. What is load balancing?
+9. What is the difference between client-side and server-side load balancing?
+10. What is the difference between synchronous and asynchronous communication?
+11. What is REST versus RPC?
+12. How do microservices communicate with each other?
+13. What is service coupling?
+14. What is distributed tracing?
+15. How do you monitor microservices?
+
+
+** Distributed systems and failure handling
+16. What happens when one microservice goes down?
+17. What is cascading failure?
+18. What is a circuit breaker?
+19. Explain the states of a circuit breaker.
+20. What is the Retry pattern?
+21. What is the difference between retry and circuit breaker?
+22. What is timeout handling?
+23. What is bulkhead isolation?
+24. What is rate limiting?
+25. What is the fallback mechanism?
+26. What is eventual consistency?
+27. What is distributed transaction management?
+28. What is the Saga pattern?
+29. What is choreography versus orchestration?
+30. What is a compensating transaction?
+31. What is the Outbox pattern?
+32. What is the difference between 2PC and Saga?
+
+** Scenario-based questions
+33. Payment Service takes 30 seconds to respond. How would you handle it?
+34. Order Service is down, but Payment Service is working. What happens?
+35. A service processes an event but crashes before committing the Kafka offset. What happens?
+36. Kafka delivers the same event twice. How do you prevent duplicate processing?
+37. Two services update the same business entity. How do you maintain consistency?
+38. How do you handle events arriving out of order?
+39. What happens when a downstream service is unavailable?
+40. How do you prevent a retry storm?
+41. How do you handle partial failures in a distributed transaction?
+42. How would you design a reliable notification system?
