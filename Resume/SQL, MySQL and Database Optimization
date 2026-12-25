@@ -1,0 +1,46 @@
+SQL fundamentals
+1. What is the difference between SQL and MySQL?
+2. What are primary keys and foreign keys?
+3. What are the different types of joins?
+4. What is the difference between INNER JOIN and LEFT JOIN?
+5. What is the difference between WHERE and HAVING?
+6. What is GROUP BY?
+7. What is the difference between UNION and UNION ALL?
+8. What are aggregate functions?
+9. What is a subquery?
+10. What is a correlated subquery?
+11. What is a CTE?
+12. What is normalization?
+13. What is denormalization?
+14. What are database constraints?
+15. What are ACID properties?
+Indexing and optimization
+16. What is a database index?
+17. How does indexing improve query performance?
+18. What are clustered and non-clustered indexes?
+19. What is a composite index?
+20. What is a covering index?
+21. What is a query execution plan?
+22. How do you identify a slow query?
+23. How do you optimize a slow SQL query?
+24. When can indexes negatively affect performance?
+25. Why is indexing every column not recommended?
+26. How do you optimize queries involving multiple joins?
+27. How do you optimize pagination queries?
+28. How do you identify full table scans?
+29. How do you handle database connection pool exhaustion?
+Transactions and concurrency
+30. What are transaction isolation levels?
+31. What is the difference between READ COMMITTED and REPEATABLE READ?
+32. What are dirty reads, non-repeatable reads and phantom reads?
+33. What is optimistic locking?
+34. What is pessimistic locking?
+35. What is a deadlock in MySQL?
+36. How do you prevent concurrent payment updates?
+37. What is @Transactional?
+38. How does @Transactional work internally?
+39. What are transaction propagation levels?
+40. What are transaction isolation levels in Spring?
+41. What happens when an exception occurs inside @Transactional?
+42. Does @Transactional work with private methods?
+43. What are common reasons @Transactional might not work?
