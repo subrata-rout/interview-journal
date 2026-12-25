@@ -1,0 +1,20 @@
+1. What is PCI-DSS?
+2. Why is PCI-DSS important in payment applications?
+3. What are the major security requirements of PCI-DSS?
+4. How do you secure sensitive payment information?
+5. What is cardholder data?
+6. What is tokenization?
+7. What is encryption at rest?
+8. What is encryption in transit?
+9. What is the difference between hashing and encryption?
+10. How do you secure payment API endpoints?
+11. How do you prevent unauthorized transactions?
+12. What is role-based access control?
+13. How do you manage secrets and credentials?
+14. What is the principle of least privilege?
+15. How do you prevent SQL injection?
+16. How do you prevent replay attacks?
+17. How do you validate payment webhooks?
+18. What sensitive information should not be logged?
+19. How do you audit payment transactions?
+20. What would you do if sensitive payment data was accidentally exposed?
