@@ -1,0 +1,18 @@
+1. What makes an API RESTful?
+2. How do you design a REST API?
+3. What HTTP status codes do you commonly use?
+4. What is the difference between 200, 201, 202 and 204?
+5. What is the difference between 400, 401, 403 and 404?
+6. What is the difference between 500 and 503?
+7. How do you design consistent API responses?
+8. How do you handle API validation errors?
+9. How do you handle backward compatibility?
+10. What is Swagger?
+11. What is OpenAPI?
+12. What is the difference between Swagger and OpenAPI?
+13. How do you generate API documentation in Spring Boot?
+14. How do you document request and response schemas?
+15. How do you handle API versioning?
+16. How do you test APIs?
+17. What is contract testing?
+18. How do you prevent breaking changes?
