@@ -1,0 +1,37 @@
+
+
+1. Explain your project architecture.
+2. What business problem does your application solve?
+3. Who are the users of your application?
+4. Was it a monolithic or microservices-based application?
+5. Can you explain the complete architecture?
+6. How many microservices were involved?
+7. What were the responsibilities of each service?
+8. Which microservice did you primarily work on?
+9. What was your team's structure?
+10. What was your individual contribution?
+
+11. Explain the complete payment lifecycle.
+12. What happens when a customer places an order?
+13. How does the Order Service communicate with the Payment Service?
+14. How do you integrate third-party payment gateways?
+15. How do you handle successful and failed payments?
+16. What happens if the payment gateway doesn't respond?
+17. What happens if payment succeeds but the order is not updated?
+18. How do you handle duplicate payment requests?
+19. How do you prevent double charging?
+20. How do you handle payment refunds?
+21. How do you maintain payment transaction consistency?
+22. What happens when a payment webhook is received twice?
+23. How do you validate webhook authenticity?
+24. How do you handle a payment that remains in PENDING status?
+25. How do you reconcile payment records with the gateway?
+
+26. What happens if the Payment Service crashes after saving the transaction but before calling the gateway?
+27. What happens if the gateway processes payment but your application times out?
+28. How would you recover a failed payment workflow?
+29. How do you ensure idempotency across multiple services?
+30. How do you trace a payment across different microservices?
+31. What happens if two payment requests arrive simultaneously for the same order?
+32. How would you handle a payment gateway outage?
+33. How do you ensure that the user doesn't receive incorrect payment status?
