@@ -1,0 +1,18 @@
+
+1. What is unit testing?
+2. What is integration testing?
+3. What is the difference between JUnit and Mockito?
+4. What is mocking?
+5. What is the difference between @Mock and @InjectMocks?
+6. What is @MockBean?
+7. What is the difference between when() and doReturn()?
+8. What is ArgumentCaptor?
+9. How do you test a service layer?
+10. How do you test REST controllers?
+11. How do you test exception scenarios?
+12. How do you mock external API calls?
+13. How do you test payment failure scenarios?
+14. How do you test idempotency?
+15. What is code coverage?
+16. What is the difference between unit and integration testing?
+17. How do you test database interactions?
