@@ -1,0 +1,47 @@
+
+ava fundamentals
+1. What are the main features of Java 8?
+2. What is the difference between JDK, JRE and JVM?
+3. Explain the internal working of JVM.
+4. What happens when you execute a Java program?
+5. What is the difference between stack and heap memory?
+6. What is garbage collection?
+7. Explain the different garbage collectors.
+8. What is the difference between final, finally and finalize?
+9. What is the difference between == and equals()?
+10. Why should we override hashCode() when overriding equals()?
+11. How does HashMap work internally?
+12. How does ConcurrentHashMap work?
+13. Why doesn't ConcurrentHashMap allow null keys or values?
+14. What happens when two objects have the same hashcode?
+15. What is the difference between ArrayList and LinkedList?
+16. What is the difference between HashSet and TreeSet?
+17. What is the difference between checked and unchecked exceptions?
+18. How do you create custom exceptions?
+19. What is immutability in Java?
+20. How would you create an immutable class?
+Java 8 features and Streams
+21. What is a functional interface?
+22. What is a lambda expression?
+23. What is the difference between Predicate, Function and Consumer?
+24. What is the difference between map() and flatMap()?
+25. What is the difference between intermediate and terminal operations?
+26. What is the difference between findFirst() and findAny()?
+27. What is Optional and why do we use it?
+28. What is the difference between Stream and Collection?
+29. What is the difference between parallelStream() and stream()?
+30. How does the Stream API work internally?
+31. Can you reuse a Stream?
+32. What are method references?
+Multithreading and concurrency
+33. What is the difference between a process and a thread?
+34. What is synchronization?
+35. What is the volatile keyword?
+36. What is the difference between synchronized and Lock?
+37. What is a deadlock?
+38. How do you prevent deadlocks?
+39. What is ExecutorService?
+40. What is CompletableFuture?
+41. What is the difference between Callable and Runnable?
+42. What is ThreadLocal?
+43. How do you handle concurrent updates to the same database record?
