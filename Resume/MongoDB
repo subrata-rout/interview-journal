@@ -1,0 +1,12 @@
+1. Why did you use MongoDB alongside MySQL?
+2. What is the difference between SQL and NoSQL?
+3. What is a document in MongoDB?
+4. What is a collection?
+5. What is the difference between embedded documents and references?
+6. What are indexes in MongoDB?
+7. What is aggregation?
+8. What is the difference between find() and aggregate()?
+9. How do you optimize MongoDB queries?
+10. What is the difference between MongoDB and MySQL transactions?
+11. When would you choose MongoDB over MySQL?
+12. How do you maintain consistency when using multiple databases?
