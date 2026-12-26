@@ -1,0 +1,10 @@
+   Add → Fix → Record
+
+  Spot it: the question says subarray or substring (contiguous) plus longest, shortest, max, min or count.
+
+  Question says	                     Type
+  "of size k"	                     1. Fixed
+  "longest ... at most"              2. Longest
+  "shortest ... at least"	         3. Shortest
+  "count subarrays with exactly k"	 4. Counting
+  "max of every window"	             5. Deque
