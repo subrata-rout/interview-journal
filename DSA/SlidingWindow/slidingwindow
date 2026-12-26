@@ -8,3 +8,20 @@
   "shortest ... at least"	         3. Shortest
   "count subarrays with exactly k"	 4. Counting
   "max of every window"	             5. Deque
+
+ 1. Fixed size: "one in, one out"
+
+ int sum = 0, best = Integer.MIN_VALUE;
+
+ for (int r = 0; r < a.length; r++) {
+     sum += a[r];                    // ADD
+     if (r >= k) sum -= a[r - k];    // FIX: oldest leaves
+     if (r >= k - 1) best = Math.max(best, sum); // RECORD
+ }
+
+ [2,1,5,1,3,2], k=3:
+
+ [2 1 5] 1 3 2   sum 8
+  2[1 5 1]3 2    sum 7
+  2 1[5 1 3]2    sum 9  ← best
+  2 1 5[1 3 2]   sum 6
