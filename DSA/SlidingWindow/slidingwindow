@@ -1,3 +1,69 @@
+
+   Sliding window is a way of solving problems on neighbouring elements (a subarray or substring) by keeping
+   a "window" between two pointers, l and r, and moving it forward. Instead of recalculating each window from scratch,
+   you update it: add what enters, remove what leaves.
+
+   Why use it: to avoid repeating work.
+
+   Take the max sum of 3 neighbours in [2, 1, 5, 1, 3, 2].
+
+   Brute force adds all 3 elements every time:
+
+   2+1+5 = 8
+     1+5+1 = 7     ← 1+5 added again
+       5+1+3 = 9   ← 5+1 added again
+
+   Sliding window reuses the previous sum:
+
+   [2 1 5] 1 3 2    sum = 8
+    2[1 5 1]3 2     8 - 2 + 1 = 7
+    2 1[5 1 3]2     7 - 1 + 3 = 9   ← best
+    2 1 5[1 3 2]    9 - 5 + 2 = 6
+
+   For n elements and window size k, the time drops from O(n·k) to O(n). With n = 1,00,000 and k = 50,000,
+   that's about 2.5 billion steps versus 1,00,000.
+
+   Use it when both are true:
+
+   The elements must be contiguous.
+   You can cheaply update the answer when one element enters or leaves.
+
+   Interview one-liner: "Sliding window maintains a running state over a contiguous range,
+   so I don't recompute overlapping elements, which usually takes O(n²) down to O(n)."
+
+   In backend, the window is usually time or the last N requests.
+
+   Where	What the window holds
+   Rate limiter	Requests in the last 60 seconds, e.g. max 100 per user
+   Circuit breaker (Resilience4j)	Last N calls or last N seconds, to get the failure rate
+   Fraud detection	E.g. more than 5 payment attempts on one card in 10 minutes
+   Monitoring and alerts	Error rate or latency over the last 5 minutes
+   TCP	Data sent but not yet acknowledged
+
+   Rate limiter, same Add → Fix → Record idea (max 3 requests per 10 seconds, one user):
+
+   java
+   Deque<Long> window = new ArrayDeque<>();
+
+   synchronized boolean allow(long now) {
+       while (!window.isEmpty() && now - window.peekFirst() >= 10_000)
+           window.pollFirst();               // old requests leave
+       if (window.size() >= 3) return false; // window full
+       window.addLast(now);                  // new request enters
+       return true;
+   }
+   t=1s  [1]        allowed
+   t=3s  [1,3]      allowed
+   t=5s  [1,3,5]    allowed
+   t=8s  [1,3,5]    rejected
+   t=12s [3,5,12]   allowed (1 expired)
+
+   With several app servers, this state usually lives in Redis (a sorted set of timestamps), so all servers share
+   one limit.
+
+   Interview line from your payments background: "Resilience4j uses a count-based or time-based sliding window
+   to decide when to open the circuit." Mention only the type and settings you actually used.
+
    Add → Fix → Record
 
   Spot it: the question says subarray or substring (contiguous) plus longest, shortest, max, min or count.
