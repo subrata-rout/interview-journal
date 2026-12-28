@@ -1,0 +1,72 @@
+
+**
+What is the Singleton Design Pattern?
+
+Singleton is a creational design pattern that ensures a class has only one instance throughout the application
+and provides a global access point to that instance.
+**
+We use it when we want to share a single object instead of creating multiple instances unnecessarily.
+
+Examples:
+- Application configuration manager.
+- Logging manager.
+- Cache manager.
+- Certain resource managers.
+Important: Singleton means one instance per class loader, not necessarily one instance across an entire
+distributed application.
+
+**
+How to write Singleton code?
+
+Approach 1: Eager Initialization
+Thread-safe
+
+public class Singleton {
+
+    private static final Singleton instance = new Singleton();
+
+    private Singleton() {
+        // Private constructor
+    }
+
+    public static Singleton getInstance() {
+        return instance;
+    }
+}
+
+Why private?
+private Singleton() {
+}
+
+- Prevents other classes from creating objects using new.
+- Only the Singleton class can instantiate itself.
+
+Why static instance?
+private static final Singleton instance = new Singleton();
+
+- static: Instance belongs to the class, not individual objects.
+- final: Reference cannot be reassigned.
+- new Singleton(): Creates only one instance when the class is initialized.
+
+Why public static method?
+public static Singleton getInstance() {
+    return instance;
+}
+
+- public: Accessible from other classes.
+- static: Can be called without creating an object.
+- Returns the same instance every time.
+
+**
+How to test it?
+public class Main {
+
+    public static void main(String[] args) {
+
+        Singleton s1 = Singleton.getInstance();
+        Singleton s2 = Singleton.getInstance();
+
+        System.out.println(s1 == s2);
+    }
+}
+Output : true
