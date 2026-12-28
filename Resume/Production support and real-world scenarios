@@ -1,0 +1,18 @@
+
+** Very high priority
+
+1. An API that was previously responding in 200 ms now takes 5 seconds. How would you investigate?
+2. Your application suddenly starts returning HTTP 500 errors. What would you do?
+3. Database CPU utilization suddenly reaches 95%. How would you investigate?
+4. Payment transactions are stuck in PENDING status. How would you troubleshoot?
+5. Customers report that they were charged twice. How would you investigate?
+6. A microservice is unavailable, and multiple services depend on it. What would you do?
+7. A new deployment causes production failures. What is your immediate action?
+8. Your application is experiencing memory leaks. How would you investigate?
+9. Your application suddenly starts throwing OutOfMemoryError. What would you do?
+10. A database connection pool is exhausted. How would you troubleshoot?
+11. A scheduled job is processing the same record multiple times. How would you fix it?
+12. A production issue cannot be reproduced locally. How would you investigate?
+13. How do you identify the root cause of an intermittent issue?
+14. How do you communicate a production incident to stakeholders?
+15. How do you prevent the same production issue from happening again?
