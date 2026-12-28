@@ -1,0 +1,174 @@
+A. JVM fundamentals
+1. What is JVM, and why is it platform-independent?
+2. Explain the JVM architecture.
+3. What are the major components of JVM?
+4. What happens internally when you execute a Java program?
+5. What is the difference between JDK, JRE and JVM?
+6. What is the ClassLoader?
+7. What are the different types of ClassLoaders?
+8. Explain the class-loading process.
+9. What are Loading, Linking and Initialization?
+10. What is Bytecode?
+11. What is JIT compiler?
+12. What is the difference between JIT and JVM interpreter?
+13. What is the role of the Execution Engine?
+14. What is the Runtime Data Area?
+15. What is the difference between compile-time and runtime memory allocation?
+
+B. JVM memory areas
+1. What are the different memory areas in JVM?
+2. What is Heap memory?
+3. What is Stack memory?
+4. What is Method Area?
+5. What is Metaspace?
+6. What is PC Register?
+7. What is Native Method Stack?
+8. Is Heap memory shared among all threads?
+9. Is Stack memory shared among all threads?
+10. Where are objects stored in Java?
+11. Where are local variables stored?
+12. Where are instance variables stored?
+13. Where are static variables stored?
+14. Where are String literals stored?
+15. What is the String Constant Pool?
+16. What is the difference between Heap and Method Area?
+17. What is the difference between Stack and Heap?
+18. What happens when a method is called?
+19. What happens when a method returns?
+20. Can an object exist without a reference?
+
+C. Stack memory — deep dive
+1. What is a Stack Frame?
+2. What does a Stack Frame contain?
+3. How does method execution work in stack memory?
+4. What is the relationship between local variables and stack memory?
+5. What happens when one method calls another method?
+6. What happens when recursive methods are called?
+7. What is StackOverflowError?
+8. What are the common causes of StackOverflowError?
+9. How do you troubleshoot StackOverflowError?
+10. Can we increase stack memory?
+11. What is the JVM parameter used to configure stack size?
+12. Does each thread have its own stack?
+13. What happens when multiple threads execute the same method?
+14. Are objects created inside a method always stored in Heap?
+15. Can local variables reference objects in Heap?
+
+D. Heap memory — deep dive
+1. Explain Heap memory organization.
+2. What are Young Generation and Old Generation?
+3. What is Eden Space?
+4. What are Survivor Spaces?
+5. What is the purpose of S0 and S1?
+6. What happens when Eden Space becomes full?
+7. What is object promotion?
+8. When does an object move from Young Generation to Old Generation?
+9. What is object age?
+10. What is the role of the Tenuring Threshold?
+11. What is a Minor GC?
+12. What is a Major GC?
+13. What is a Full GC?
+14. What is the difference between Minor GC and Full GC?
+15. What happens when Old Generation becomes full?
+16. What is heap fragmentation?
+17. What is object allocation?
+18. What is TLAB (Thread Local Allocation Buffer)?
+19. What happens when Heap memory is exhausted?
+20. How do you configure minimum and maximum Heap memory?
+
+E. Garbage Collection
+Very high priority
+1. What is Garbage Collection in Java?
+2. Why does Java need Garbage Collection?
+3. How does JVM identify eligible objects for GC?
+4. What makes an object eligible for garbage collection?
+5. Can you manually invoke Garbage Collection?
+6. Does calling System.gc() guarantee garbage collection?
+7. What are GC Roots?
+8. What is reachability in Java?
+9. What is the Mark and Sweep algorithm?
+10. What is Mark-Sweep-Compact?
+11. What is Copying Garbage Collection?
+12. What is the difference between Stop-The-World and concurrent GC?
+13. What is GC pause time?
+14. What is GC throughput?
+15. What is GC tuning?
+16. What is the difference between Minor GC and Major GC?
+17. Why can excessive object creation affect performance?
+18. What happens if GC cannot free enough memory?
+19. Can an object be eligible for GC even if it is not null?
+20. Can memory be reclaimed while an application is running?
+F. Garbage Collectors
+1. What are the different garbage collectors available in Java?
+2. What is Serial Garbage Collector?
+3. What is Parallel Garbage Collector?
+4. What is Concurrent Mark Sweep (CMS)?
+5. What is G1 Garbage Collector?
+6. What is Z Garbage Collector (ZGC)?
+7. What is Shenandoah Garbage Collector?
+8. What is the difference between Serial and Parallel GC?
+9. What is the difference between Parallel GC and G1 GC?
+10. How does G1 divide Heap memory?
+11. What is a Humongous Object in G1?
+12. What is the difference between G1 and ZGC?
+13. Which garbage collector would you choose for a low-latency application?
+14. How do you configure a garbage collector?
+15. How would you choose a GC for a high-traffic Spring Boot application?
+G. Memory leaks and OutOfMemoryError
+Very high priority
+1. What is a memory leak in Java?
+2. Can Java applications have memory leaks despite automatic GC?
+3. What are common causes of memory leaks?
+4. What is OutOfMemoryError?
+5. What is the difference between OutOfMemoryError and StackOverflowError?
+6. What are the different types of OutOfMemoryError?
+7. What is Java Heap Space OutOfMemoryError?
+8. What is Metaspace OutOfMemoryError?
+9. What is unable to create new native thread?
+10. How can static collections cause memory leaks?
+11. How can ThreadLocal cause memory leaks?
+12. How can improper event listener management cause memory leaks?
+13. What is a memory dump?
+14. What is a Heap Dump?
+15. What is a Thread Dump?
+16. How do you analyze a Heap Dump?
+17. What tools do you use to investigate memory leaks?
+18. What is Java VisualVM?
+19. What is Eclipse MAT?
+20. What is the purpose of jcmd and jmap?
+21. How do you identify objects consuming the most memory?
+22. How do you identify whether GC is running excessively?
+23. How do you investigate an application that keeps consuming more memory over time?
+H. JVM performance and troubleshooting scenarios
+1. Your Spring Boot application suddenly throws OutOfMemoryError. How would you investigate?
+2. Your application is experiencing frequent Full GC. What could be the reasons?
+3. Your application's Heap usage continuously increases even after GC. What would you investigate?
+4. Your application has high CPU utilization. How would you identify whether GC is responsible?
+5. Your API response time increases during GC. How would you troubleshoot?
+6. Your application works fine initially but crashes after running for several hours. What could be the reason?
+7. A single API creates thousands of objects per request. How could this affect performance?
+8. Your application has 4 GB Heap, but only 2 GB appears to be used. Why could it still experience memory issues?
+9. Your application has multiple threads and suddenly throws unable to create new native thread. What would you investigate?
+10. How would you investigate a memory leak in a production Spring Boot application?
+11. How would you troubleshoot a high-frequency object allocation problem?
+12. How would you reduce GC pauses in a latency-sensitive application?
+13. What happens if you configure an excessively large Heap?
+14. What happens if you configure an excessively small Heap?
+15. How would you monitor JVM memory in production?
+I. Advanced JVM follow-up questions
+These are useful differentiators for SDE2 interviews.
+1. What is Escape Analysis?
+2. What is Scalar Replacement?
+3. Can JVM allocate an object on the stack through optimization?
+4. What is String Interning?
+5. What is the difference between String.intern() and creating a String object?
+6. What is Compressed OOPs?
+7. What is ClassLoader memory leak?
+8. What is Direct ByteBuffer?
+9. What is Native Memory?
+10. What is the difference between Heap memory and Off-Heap memory?
+11. What is the role of Metaspace?
+12. What was PermGen, and why was it replaced by Metaspace?
+13. What happens when a ClassLoader becomes eligible for garbage collection?
+14. What is a safepoint?
+15. What is the difference between strong, soft, weak and phantom references
