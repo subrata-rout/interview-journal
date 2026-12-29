@@ -226,3 +226,42 @@
    Spring's default proxy-based caching has a self-invocation limitation.
    If one method calls another @Cacheable method inside the same class,
    the call bypasses the Spring proxy, so caching may not be applied.
+
+** Core Annotations:
+
+   @SpringBootApplication:
+   This is the central annotation for a Spring Boot application. It combines three functionalities:
+   - @EnableAutoConfiguration: Enables automatic configuration based on the libraries on your classpath.
+   - @ComponentScan: Scans for components (classes annotated with @Controller, @Service, etc.) in a specific package.
+   - @Configuration: Marks the class as a Java configuration class.
+
+   @EnableAutoConfiguration (Optional): While included in @SpringBootApplication, you might encounter it separately.
+   It allows for more granular control over automatic configuration.
+
+  @Controller: Marks a class as a Spring MVC controller, handling incoming HTTP requests and generating responses.
+
+  @RestController: A specialized version of @Controller for building RESTful  web services.
+  It automatically serializes response objects to JSON or XML.
+
+  @RequestMapping: Maps HTTP requests (GET, POST, etc.) to specific methods within a controller class.
+
+** Request Parameter Annotations:
+
+   @PathVariable: Extracts values from the URI path and injects them into method parameters of a controller.
+
+   @RequestParam: Binds query parameters from the URL to method parameters in a controller method.
+
+   @RequestBody: Extracts the request body (usually JSON or XML) and injects it into a method parameter object.
+
+   @ResponseBody: Marks a method that returns an object to be written directly to the HTTP response
+   body (often JSON or XML).
+
+** Additional Important Annotations:
+   @ConfigurationProperties: Used with POJO classes to bind configuration properties from application.yml
+   or application.properties files.
+
+   @Autowired: Marks a field or constructor for dependency injection by Spring.
+
+   @Bean: Defines a method that returns an object managed by Spring as a bean.
+
+
