@@ -103,9 +103,11 @@ We can also use lb:// with service discovery to dynamically locate and load-bala
 
 ******************* Authentication and gateway ********************
 
-Authentication in an API Gateway is the process of verifying the identity of a client before allowing its request to access backend microservices.
+Authentication in an API Gateway is the process of verifying the identity of a client before allowing its request to
+access backend microservices.
 
-Instead of implementing authentication independently in every service, we can centralize token validation at the API Gateway.
+Instead of implementing authentication independently in every service, we can centralize token validation at the
+API Gateway.
 
 How does it work? (JWT example)
 1. The user logs in with credentials.
