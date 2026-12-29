@@ -1,5 +1,24 @@
 
-#  Spring IoC Container (Inversion of Control)
+
+## Inversion of Control (IoC)
+Inversion of Control (IoC) is a programming principle that reverses the traditional flow of control in software design. Rather than objects managing their own lifecycle and dependencies, an external entity (usually a framework or container) takes control of these responsibilities. This concept helps achieve modular, flexible, and loosely coupled code, which is easier to test, maintain, and extend.
+
+How Inversion of Control Works
+In traditional programming:
+- An object directly controls its dependencies, meaning it creates and manages the objects it relies on.
+
+With IoC:
+- The responsibility of creating, configuring, and managing dependencies is handed over to an IoC container. The container injects these dependencies into the objects as needed, allowing objects to focus on their core functionality.
+
+In essence, the "control" over dependencies and object management is "inverted" — instead of an object creating and managing its dependencies, the container does it on behalf of the object.
+
+Why Use Inversion of Control?
+1. Loose Coupling: IoC reduces the direct dependencies between classes by shifting dependency management to a container. This promotes more flexible code, as objects are less dependent on the specific implementations of other objects.
+
+2. Increased Testability: With IoC, dependencies can be easily mocked or substituted in testing environments, making it easier to isolate and test components individually.
+
+
+## Spring IoC Container (Inversion of Control)
 
    Spring IoC container is the core of spring framework.
    It creates objects, configures them and manages their entire life cycle.
@@ -28,3 +47,13 @@
     - Loose coupling between classes.
     - Better testability, By using interfaces in the constructor, we can effortlessly
       substitute the implementation with a mock implementation
+
+### Types of IoC
+    There are different ways to implement IoC,
+    including:
+    - Dependency Injection (DI): This is the most popular form of IoC in frameworks like Spring,
+    where dependencies are injected into an object by the IoC container.
+    - Service Locator : The object requests dependencies from a centralized service locator rather than
+    directly instantiating them.
+
+
