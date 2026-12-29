@@ -3,6 +3,15 @@
    a "window" between two pointers, l and r, and moving it forward. Instead of recalculating each window from scratch,
    you update it: add what enters, remove what leaves.
 
+   In backend, the window is usually time or the last N requests.
+
+   Where	                         What the window holds
+   Rate limiter	                     Requests in the last 60 seconds, e.g. max 100 per user
+   Circuit breaker (Resilience4j)	 Last N calls or last N seconds, to get the failure rate
+   Fraud detection	                 E.g. more than 5 payment attempts on one card in 10 minutes
+   Monitoring and alerts	         Error rate or latency over the last 5 minutes
+   TCP	                             Data sent but not yet acknowledged
+
    Why use it: to avoid repeating work.
 
    Take the max sum of 3 neighbours in [2, 1, 5, 1, 3, 2].
@@ -61,11 +70,11 @@
    With several app servers, this state usually lives in Redis (a sorted set of timestamps), so all servers share
    one limit.
 
-   Interview line from your payments background: "Resilience4j uses a count-based or time-based sliding window
+** "Resilience4j uses a count-based or time-based sliding window
    to decide when to open the circuit." Mention only the type and settings you actually used.
 
    Add → Fix → Record
-
+**
   Spot it: the question says subarray or substring (contiguous) plus longest, shortest, max, min or count.
 
   Question says	                     Type
