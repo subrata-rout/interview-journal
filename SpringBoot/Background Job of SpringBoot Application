@@ -1,0 +1,58 @@
+
+## What happens in the background when a SpringBoot Application starts?
+
+1. main() method runs
+   The entry point of the Spring Boot application.
+
+2. SpringApplication.run() is called
+   Triggers the bootstrapping of the application.
+
+3. Creates SpringApplication instance
+
+   - Sets up defaults like Banner, ApplicationContext, Listeners.
+
+4. Environment preparation
+    Loads:
+    - System properties
+    - Environment variables
+    - application.properties or application.yml
+    - Profiles
+
+5. Application listeners and initializers are loaded and triggered
+
+6. ApplicationContext is created
+   - Typically AnnotationConfigApplicationContext or ServletWebServerApplicationContext
+
+7. Bean definition loading (Component Scanning)
+   Scans packages for classes annotated with:
+   - @Component, @Service, @Repository, @Controller
+   - @Configuration, @Bean
+
+8. Auto-configuration is triggered
+   - Enabled via @EnableAutoConfiguration
+   - Based on classpath, environment, and config properties
+
+9. All beans are instantiated and dependencies are injected (DI)
+   - Singleton beans are created by default
+   - @Autowired, @Qualifier, etc. are processed
+
+10. Embedded web server starts (for web apps)
+    - Tomcat/Jetty/Undertow starts
+    -   Binds to default or configured server.port
+
+11. Spring Boot application is fully started
+    - ApplicationRunner and CommandLineRunner beans are executed
+
+12. ApplicationReadyEvent is published
+    - App is ready to serve HTTP requests or background jobs
+
+
+
+
+
+
+
+
+
+
+
