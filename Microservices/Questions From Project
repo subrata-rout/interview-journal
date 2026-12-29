@@ -55,4 +55,73 @@
   microservices each service needs its own database. Identifying which tables belong to which service and handling
   shared data without tight coupling was the hardest part.
 
+# Why did you move from monolith to microservices ?
+  Initially, the monolith worked well for our application.
 
+ However, as the application grew and more business functionalities were added, we started facing challenges
+ with scalability, maintainability and independent deployments.
+
+ For example, even a small change in one module could require rebuilding and redeploying the entire application.
+ Also, different modules had different resource requirements, but we couldn't scale them independently.
+
+ So we decided to gradually move towards microservices, where business functionalities could be developed,
+ deployed and scaled independently.
+
+ * follow-ups :
+ Q1. Why didn't you continue with the monolithic architecture?
+
+ Because as the application grew, the deployment and scaling limitations became more noticeable.
+ We wanted independent deployment and scaling of important business modules.
+
+ Q2. Does microservices always perform better than monoliths?
+ No. Microservices introduce network communication, distributed transactions, service discovery and
+ operational complexity. For smaller applications, a monolith can actually be a better choice.
+
+ Q3. Could you have improved the monolith instead of migrating?
+ Yes. We could have improved modularity, optimised database queries and introduced better code separation.
+ However, we also wanted independent deployment and scaling of business capabilities, which influenced the decision.
+
+ Q4. What was the biggest benefit after migration?
+ Independent deployment and scaling. Changes in one service no longer required deploying the entire application,
+ provided the changes didn't introduce backward-incompatible dependencies.
+
+Q5. What disadvantages did you face after migration?
+- Increased inter-service communication.
+- Data consistency became more challenging.
+- More complex debugging and monitoring.
+- Additional deployment and infrastructure overhead.
+
+Q6. Why not migrate everything at once?
+A complete rewrite would have introduced significant business risk.
+The Strangler Fig pattern allowed us to migrate functionality incrementally, validate each service and maintain the
+existing application.
+
+**
+Q. If microservices introduced so many complexities, how did you justify the migration cost to the business?
+"That's a valid concern. Microservices definitely introduced additional complexity in terms of infrastructure,
+monitoring, inter-service communication and data consistency.
+
+However, we looked at the long-term benefits rather than just the initial migration cost.
+With the monolith, even small changes required deploying the entire application, and scaling individual business
+modules wasn't possible.
+
+By moving towards microservices incrementally, we aimed to achieve independent deployments,
+better scalability and easier maintenance.
+
+We also avoided a complete rewrite by following the Strangler Fig pattern, which helped us control migration risks
+and costs.
+
+So the justification was that the initial investment would help us reduce deployment dependencies and make the
+application easier to maintain and scale as the business grew."
+
+1. How did you measure whether the migration was successful?
+We looked at deployment time, application performance, service availability, maintainability and the ability
+to scale individual services.
+
+2. Did microservices increase infrastructure costs?
+Initially, yes. Running multiple services introduced additional infrastructure and monitoring overhead.
+However, independent scaling helped us allocate resources according to individual service requirements.
+
+3. Was the migration worth it?
+From an architectural perspective, yes. It improved deployment flexibility and separation of responsibilities.
+However, microservices aren't automatically cheaper or faster; their benefits depend on the application's requirements.
