@@ -35,3 +35,24 @@
   14.reporting service
   15.monitoring service
   16. cart service
+
+# Walk me through how you migrated from monolith to microservices"
+  We followed the Strangler Fig pattern — we didn't rewrite everything at once.
+  We identified bounded contexts first — payment processing, transaction management, user management etc.
+  Then we extracted one service at a time, starting with the least dependent module. We used API Gateway to route
+  traffic and gradually shifted load from the monolith to new services.
+  We also ensured that services had clear responsibilities and communicated through well-defined REST APIs.
+  This incremental approach helped us reduce the risk of migration, maintain existing functionality and avoid major
+  downtime.
+
+# What is Strangler Fig pattern?"
+  It's a migration strategy where you incrementally replace parts of the monolith with microservices alongside it.
+  Like a strangler fig tree that grows around an existing tree — new services wrap around the old system gradually
+  until the monolith is completely replaced."
+
+# What was your biggest challenge during migration?"
+  Data separation was the biggest challenge. In a monolith everything shares one database. When splitting into
+  microservices each service needs its own database. Identifying which tables belong to which service and handling
+  shared data without tight coupling was the hardest part.
+
+
