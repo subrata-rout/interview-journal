@@ -83,3 +83,36 @@ Look for these problem statements:
 - Largest sum of consecutive elements.
 - Maximum cumulative profit over a continuous period.
 - Maximum subarray sum with positive and negative numbers.
+
+**
+Revision checkpoint
+1. Why do we need two variables, currentSum and maxSum?
+   We use currentSum to maintain the maximum subarray sum ending at the current index,
+   while maxSum stores the maximum subarray sum found so far.
+
+   - currentSum changes as we traverse the array.
+   - maxSum stores the best result and never decreases.
+
+2. Why do we initialise with nums[0] instead of zero?
+   We initialise both variables with the first element to handle arrays containing only negative numbers.
+
+3. Why do we compare the current element with currentSum + nums[i]?
+   At every index, we have two possibilities:
+   1. Start a new subarray from the current element.
+   2. Extend the previous subarray by adding the current element.
+   We compare both and choose the larger sum.
+
+4. Why does Kadane work with negative numbers?
+   Kadane's Algorithm handles negative numbers by deciding whether carrying the previous subarray sum is beneficial.
+   If the previous running sum is negative, starting fresh from the current element produces a better result.
+   However, a negative element doesn't always mean we should discard it.
+
+5. What is the difference between Kadane and Sliding Window?
+   Kadane's Algorithm is used to find the maximum sum of a contiguous subarray by deciding whether to extend the existing subarray or start fresh.
+
+   Sliding Window is used to find an optimal or valid range by expanding or shrinking a window based on the problem's conditions.
+
+   For example:
+   - Kadane: Find the maximum sum of any contiguous subarray.
+   - Sliding Window: Find the maximum sum of exactly three consecutive elements.
+   Both can achieve O(n) time complexity, but their underlying approaches are different.
