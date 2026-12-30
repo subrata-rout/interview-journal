@@ -35,3 +35,53 @@ Java 8 Streams, Lambda expressions, and functional interfaces.
 Collections, OOP concepts, and exception handling.
 SQL queries, joins, aggregate functions, and subqueries.
 Time and space complexity analysis.
+
+Round 2
+1️⃣ Core Java & Multithreading
+How do method references work? What are the criteria for using them? Are they exclusive to Stream API?
+What is volatile? When should we avoid using it?
+Difference between start() and run() in Java Threads. Can we directly invoke run()?
+Implement the Producer-Consumer problem using multithreading.
+
+2️⃣ Spring Boot & Testing
+Explain the Spring Bean Lifecycle.
+What happens when multiple beans have the same name?
+@Mock vs @InjectMocks.
+JPA vs Spring Data JPA.
+Explain propagation types in @Transactional.
+
+3️⃣ REST API & Caching
+API versioning techniques. Implement API versioning in Spring Boot.
+Explain caching techniques and levels of caching.
+Local caching vs Distributed caching.
+
+4️⃣ Database & SQL
+How do indexes affect read and write performance?
+Explain different types of database indexes.
+Database partitioning vs sharding.
+
+5️⃣ System Design & Distributed Systems
+Explain the CAP theorem with practical examples.
+How do you configure Kafka consumers to maintain message ordering?
+How do Kafka partitions and consumer groups affect ordering?
+
+6️⃣ DSA – Without IDE
+Problem: Sum of Minimum and Maximum Elements of All Subarrays of Size K
+Given an integer array and K, consider every contiguous subarray of size K. Find its minimum and maximum, add them, and return the sum across all windows.
+Input:
+arr = [4, 3, -1, 7, 0, 3, -3, 2]
+K = 4
+
+Output: 22
+Expected optimization: Sliding Window + Monotonic Deque.
+Complexity: O(N) time, O(K) auxiliary space.
+
+🎯 Preparation Tips
+
+Core Java, Java 8 and Collections.
+Multithreading and concurrency.
+Spring Boot internals and transactions.
+JPA, Hibernate and SQL optimization.
+System Design and distributed systems.
+Kafka architecture and message ordering.
+DSA: Sliding Window, Stack, Queue and Deque.
