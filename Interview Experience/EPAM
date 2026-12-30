@@ -1,0 +1,37 @@
+Round 1 – Technical Assessment
+
+1️⃣ DSA – Generate a Flags Array Based on the Previous Element
+Given an integer array, generate a new array of the same length.
+Set the first element of the result to 1.
+For every subsequent element, set 1 if the previous element is greater than the current element.
+Otherwise, set 0.
+Handle empty arrays and equal consecutive elements.
+Example:
+Input: [2, 3, 4, 9, 6]
+Output: [1, 0, 0, 0, 1]
+Expected complexity: O(n) time and O(n) auxiliary space.
+
+2️⃣ Java 8 – String Manipulation
+Write a method to:
+Accept a sentence containing multiple words.
+Handle spaces, tabs, and newline characters.
+Capitalize the first letter of each word.
+Convert the remaining letters to lowercase.
+Concatenate all words without spaces.
+Prefix the final result with #.
+Example 1:
+Input: I Love Java
+Output: #ILoveJava
+Example 2:
+Input: hello WORLD java
+Output: #HelloWorldJava
+
+3️⃣ MCQs – Core Java & SQL
+Conceptual questions covering Core Java fundamentals and SQL.
+Preparation Tips 💡
+For Java developers with 3–6 years of experience, I would recommend preparing:
+Arrays, strings, loops, and basic DSA problems.
+Java 8 Streams, Lambda expressions, and functional interfaces.
+Collections, OOP concepts, and exception handling.
+SQL queries, joins, aggregate functions, and subqueries.
+Time and space complexity analysis.
