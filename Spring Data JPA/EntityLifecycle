@@ -1,0 +1,17 @@
+**
+Entity lifecycle refers to the different states an entity goes through while interacting with the persistence context
+and database.
+
+In JPA, an entity has four main states:
+1. Transient: When we create an object using the new keyword, it is transient.
+   It is not associated with the persistence context or stored in the database.
+2. Managed (Persistent): When we save or fetch an entity through the EntityManager,
+   it becomes managed. Hibernate tracks changes to the entity using dirty checking and automatically
+   generates SQL UPDATE statements during flushing.
+3. Detached: When an entity is removed from the persistence context using detach(), clear(), or when the
+   EntityManager is closed, it becomes detached. Hibernate no longer tracks its changes.
+   We can use merge() to copy its state into a managed entity.
+4. Removed: When we call remove() on a managed entity, it enters the removed state.
+   Hibernate schedules its deletion, which is executed during flushing.
+
+The important thing is that Hibernate manages these state transitions through the persistence context, which acts as a first-level cache and tracks entity changes."
