@@ -157,6 +157,32 @@
     codes. HashMap or HashSet may place them in different buckets and fail to identify them as equal.
     That's why whenever we override equals(), we should also override hashCode()."
 
-3. HashMap internal implementation, with a complete put() and get() dry run.
-4. Collision handling and Java 8 treeification.
-5. Resizing calculations and tricky output-based questions.
+14. HashMap internal implementation, with a complete put() and get() dry run.
+
+15. Collision handling and Java 8 treeification.
+   Java 8 HashMap uses two data structures to handle collisions:
+   1. Linked List
+   2. Red-Black Tree
+   Initially, when multiple entries land in the same bucket, HashMap stores them in a linked list.
+
+   If the collision chain becomes sufficiently long and the table has sufficient capacity, HashMap converts the linked list into a Red-Black Tree.
+   This conversion is called treeification.
+
+ Q. Why did Java 8 introduce treeification?
+   Before Java 8, HashMap primarily handled collisions through linked lists.
+
+   Consider a situation where many keys repeatedly land in the same bucket.
+
+   Searching for a key in a long linked list can take O(n) time.
+
+   Java 8 introduced Red-Black Trees to improve worst-case lookup performance in heavily collided buckets.
+
+   Comparison:
+   Operation	Linked list	Red-Black Tree
+   Search	O(n)	O(log n)
+   Insert	O(1) at tail, excluding search	O(log n)
+   Delete	O(n)	O(log n)
+   These are structural complexity comparisons; actual HashMap operations also include hashing and key comparisons.
+
+
+16. Resizing calculations and tricky output-based questions.
