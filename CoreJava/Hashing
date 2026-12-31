@@ -107,4 +107,56 @@
     Now we insert 100 entries.
 
 
+13. equals() and hashCode() contract with Java code.
+    equals() is a method inherited from the Object class. It is used to compare two objects for logical equality.
+    By default, the equals() method in the Object class compares object references, just like ==.
+    However, classes such as String, Integer and custom classes can override it to compare object contents.
 
+    String s1 = new String("Java");
+    String s2 = new String("Java");
+
+    System.out.println(s1 == s2);       // false
+    System.out.println(s1.equals(s2));  // true
+    Why?
+    - == checks whether both references point to the same object.
+    - equals() checks whether both objects are logically equal (for String, their contents).
+
+
+    hashCode() is also inherited from the Object class.
+    It returns an integer value representing the object, which is used by hash-based collections such as:
+    - HashMap
+    - HashSet
+    - Hashtable
+    - ConcurrentHashMap
+
+   String s1 = new String("Java");
+   String s2 = new String("Java");
+
+   System.out.println(s1.hashCode());
+   System.out.println(s2.hashCode());
+
+   Both produce the same hash code because String overrides hashCode() based on its content.
+   Important: A hash code is not a unique identifier. Different objects can have the same hash code.
+
+   The contract between equals() and hashCode()
+   Rule 1: If two objects are equal according to equals(), they must have the same hash code.
+   obj1.equals(obj2) == true
+
+   // Must satisfy:
+   obj1.hashCode() == obj2.hashCode()
+
+   Rule 2: If two objects have the same hash code, they do not necessarily have to be equal.
+   obj1.hashCode() == obj2.hashCode()
+
+   // Does NOT guarantee:
+   obj1.equals(obj2) == true
+
+   Rule 3: If equals() is overridden, hashCode() should also be overridden.
+
+   "If we override equals() without overriding hashCode(), two logically equal objects may generate different hash
+    codes. HashMap or HashSet may place them in different buckets and fail to identify them as equal.
+    That's why whenever we override equals(), we should also override hashCode()."
+
+3. HashMap internal implementation, with a complete put() and get() dry run.
+4. Collision handling and Java 8 treeification.
+5. Resizing calculations and tricky output-based questions.
