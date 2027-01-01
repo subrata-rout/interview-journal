@@ -1,0 +1,11 @@
+#	Interview question
+1	Your Spring Boot application takes 2 minutes to start. How would you troubleshoot it?
+2	Your application works locally but fails after deployment. How would you investigate?
+3	A REST API suddenly starts returning HTTP 500. How would you debug it?
+4	An API works in Postman but fails when called from another microservice. Why?
+5	Your application is running, but the API is not responding. What could be wrong?
+6	A Spring bean is not getting injected. How would you troubleshoot it?
+7	Your application suddenly starts consuming excessive memory. How would you investigate?
+8	An API response time increases from 200 ms to 5 seconds. What would you check?
+9	Your application is unable to connect to MySQL after deployment. How would you debug it?
+10	Your application works with one profile but fails with another. Why?
