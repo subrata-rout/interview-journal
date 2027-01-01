@@ -1,0 +1,15 @@
+[ ] Production API returning 500
+[ ] API suddenly becomes slow
+[ ] Application works locally but fails in production
+[ ] Database connection pool exhausted
+[ ] Payment successful but order remains pending
+[ ] Duplicate order creation
+[ ] Zero-downtime deployment
+[ ] Rollback after failed deployment
+[ ] Database schema migration during deployment
+[ ] OutOfMemoryError in production
+[ ] Microservice dependency failure
+[ ] Retry causing duplicate transactions
+[ ] Kafka duplicate message processing
+[ ] Spring @Transactional not rolling back
+[ ] Application health check failing
