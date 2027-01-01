@@ -1,0 +1,12 @@
+1.	A production API suddenly starts returning 500 errors. What are your first steps?
+2.	Users report that an order was created twice. How would you investigate?
+3.	Payment is successful, but the order status remains PENDING. How would you debug it?
+4.	Your database CPU suddenly reaches 100%. What would you investigate?
+5.	An API works fine normally but times out during peak traffic. Why?
+6.	A production deployment causes a sudden increase in API latency. What would you do?
+7.	Your application is throwing OutOfMemoryError. How would you investigate?
+8.	A database transaction succeeds, but the client receives a timeout. How do you handle retries?
+9.	Users are seeing stale data even after updating records. What could be the reason?
+10.	A scheduled job executes twice and processes duplicate records. How would you fix it?
+11.	Your application suddenly starts throwing ConnectionPoolTimeoutException. What would you check?
+12.	An API works for 100 requests but starts failing at 10,000 requests. How would you troubleshoot it?
